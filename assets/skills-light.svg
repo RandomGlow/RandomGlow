@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="266" viewBox="0 0 896 266" role="img" aria-label="Core Capabilities &amp; Tech Proficiency">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8f9fe"/>
+    </linearGradient>
+    <linearGradient id="barViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d4aff"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="barCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="barRose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <style>
+      .f-sans { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif; }
+      .f-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="894.5" height="264.5" rx="14" fill="url(#bg)" stroke="#d8dee9" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <rect x="26" y="21" width="4" height="16" rx="2" fill="url(#barViolet)"/>
+  <text class="f-sans" x="38" y="34" font-size="14.5" font-weight="700" fill="#1f2328">Core Capabilities &amp; Stack</text>
+  <rect x="752" y="18" width="118" height="22" rx="11" fill="#f3f0ff" stroke="#d8ccff" stroke-width="1"/>
+  <text class="f-mono" x="811" y="32.5" font-size="10.5" font-weight="600" fill="#5b21b6" text-anchor="middle">AI · FULL-STACK</text>
+  <line x1="26" y1="50" x2="870" y2="50" stroke="#e5e7eb" stroke-width="1"/>
+
+  <!-- Column headers -->
+  <text class="f-mono" x="26" y="74" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1.4">LANGUAGES &amp; BACKEND</text>
+  <text class="f-mono" x="472" y="74" font-size="11" font-weight="700" fill="#64748b" letter-spacing="1.4">AI ENGINEERING &amp; INFRA</text>
+  <line x1="448" y1="64" x2="448" y2="242" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- Left column (x=26..424, barWidth=398) -->
+  <g class="f-sans" font-size="13" font-weight="600" fill="#1e293b">
+    <!-- Python 88% -->
+    <text x="26" y="102">Python</text>
+    <text class="f-mono" x="424" y="102" font-size="12" fill="#0284c7" text-anchor="end">88%</text>
+    <rect x="26" y="111" width="398" height="7" rx="3.5" fill="#e2e8f0"/>
+    <rect x="26" y="111" width="350" height="7" rx="3.5" fill="url(#barViolet)"/>
+
+    <!-- TypeScript / JS 85% -->
+    <text x="26" y="144">TypeScript / JavaScript</text>
+    <text class="f-mono" x="424" y="144" font-size="12" fill="#0284c7" text-anchor="end">85%</text>
+    <rect x="26" y="153" width="398" height="7" rx="3.5" fill="#e2e8f0"/>
+    <rect x="26" y="153" width="338" height="7" rx="3.5" fill="url(#barViolet)"/>
+
+    <!-- Go 80% -->
+    <text x="26" y="186">Go</text>
+    <text class="f-mono" x="424" y="186" font-size="12" fill="#059669" text-anchor="end">80%</text>
+    <rect x="26" y="195" width="398" height="7" rx="3.5" fill="#e2e8f0"/>
+    <rect x="26" y="195" width="318" height="7" rx="3.5" fill="url(#barCyan)"/>
+
+    <!-- Java 72% -->
+    <text x="26" y="228">Java</text>
+    <text class="f-mono" x="424" y="228" font-size="12" fill="#7c3aed" text-anchor="end">72%</text>
+    <rect x="26" y="237" width="398" height="7" rx="3.5" fill="#e2e8f0"/>
+    <rect x="26" y="237" width="287" height="7" rx="3.5" fill="url(#barRose)"/>
+  </g>
+
+  <!-- Right column (x=472..870, barWidth=398) -->
+  <g class="f-sans" font-size="13" font-weight="600" fill="#1e293b">
+    <!-- LLM Application Dev 88% -->
+    <text x="472" y="102">LLM 应用开发 &amp; API 集成</text>
+    <text class="f-mono" x="870" y="102" font-size="12" fill="#0284c7" text-anchor="end">88%</text>
+    <rect x="472" y="111" width="398" height="7" rx="3.5" fill="#e2e8f0"/>
+    <rect x="472" y="111" width="350" height="7" rx="3.5" fill="url(#barViolet)"/>
+
+    <!-- RAG & Prompt Engineering 84% -->
+    <text x="472" y="144">RAG 检索增强 &amp; Prompt Engineering</text>
+    <text class="f-mono" x="870" y="144" font-size="12" fill="#0284c7" text-anchor="end">84%</text>
+    <rect x="472" y="153" width="398" height="7" rx="3.5" fill="#e2e8f0"/>
+    <rect x="472" y="153" width="334" height="7" rx="3.5" fill="url(#barViolet)"/>
+
+    <!-- React / Vue / FastAPI 82% -->
+    <text x="472" y="186">React · Vue · FastAPI</text>
+    <text class="f-mono" x="870" y="186" font-size="12" fill="#059669" text-anchor="end">82%</text>
+    <rect x="472" y="195" width="398" height="7" rx="3.5" fill="#e2e8f0"/>
+    <rect x="472" y="195" width="326" height="7" rx="3.5" fill="url(#barCyan)"/>
+
+    <!-- Docker / MySQL / Redis / Linux 72% -->
+    <text x="472" y="228">Docker · MySQL · Redis · Linux</text>
+    <text class="f-mono" x="870" y="228" font-size="12" fill="#7c3aed" text-anchor="end">72%</text>
+    <rect x="472" y="237" width="398" height="7" rx="3.5" fill="#e2e8f0"/>
+    <rect x="472" y="237" width="287" height="7" rx="3.5" fill="url(#barRose)"/>
+  </g>
+</svg>

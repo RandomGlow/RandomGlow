@@ -2,13 +2,13 @@ name: Update Profile README
 
 on:
   schedule:
-    - cron: "0 */12 * * *"      # 每 12 小时跑一次
-  workflow_dispatch:             # 允许在 Actions 页面手动点击触发
+    - cron: "0 */12 * * *"      # 每 12 小时自动刷新一次
+  workflow_dispatch:             # 允许在 Actions 页面手动触发
   push:
     branches: [main]
 
 jobs:
-  update-snake:
+  update-profile:
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -20,12 +20,12 @@ jobs:
       - name: 生成贪吃蛇 SVG
         uses: Platane/snk/svg-only@v3
         with:
-          github_user_name: LambdaJoker
+          github_user_name: RandomGlow
           outputs: |
             output/github-snake.svg?palette=github-light
             output/github-snake-dark.svg?palette=github-dark
 
-      # 2. 本地生成统计图表（不依赖 vercel.app，国内也能加载）
+      # 2. 本地生成暗/亮双主题统计图表（不依赖第三方渲染服务）
       - name: 准备 Python
         uses: actions/setup-python@v5
         with:
@@ -48,23 +48,3 @@ jobs:
             git commit -m "chore: refresh profile stats & snake [skip ci]"
             git push
           fi
-
-      # ---- 下面是可选的增强模块，取消注释即可启用 ----
-
-      # 3. 自动拉取博客最新文章（需要有 RSS / Atom 源）
-      # - name: 更新最新文章
-      #   uses: gautamkrishnar/blog-post-workflow@v1
-      #   with:
-      #     feed_list: "https://你的博客地址/rss.xml"
-      #     comment_tag_name: BLOG-POST-LIST
-      #     max_post_count: 5
-
-      # 4. 展示 WakaTime 编码时长
-      #    先在 https://wakatime.com/api-key 拿 Key，
-      #    再到 Settings → Secrets → New repository secret 添加 WAKATIME_API_KEY
-      # - name: 更新编码时长
-      #   uses: athul/waka-readme@v0.3.0
-      #   with:
-      #     WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-      #     SHOW_TITLE: true
-      #     BLOCK: ⏱

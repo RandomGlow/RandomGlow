@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="280" viewBox="0 0 896 280" role="img" aria-label="Recently Active Repositories">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c5cff"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Segoe UI','PingFang SC','Microsoft YaHei',-apple-system,Helvetica,Arial,sans-serif; }
+      .mono { font-family: 'JetBrains Mono','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="894.5" height="278.5" rx="14" fill="url(#bg)" stroke="#262d3d" stroke-width="1.2"/>
+  <rect x="22" y="19" width="4" height="16" rx="2" fill="url(#accent)"/>
+  <text class="sans" x="34" y="32" font-size="14" font-weight="700" fill="#f0f6fc">Recently Active Repositories</text>
+  <rect x="744" y="17" width="130" height="20" rx="10" fill="#161d2f" stroke="#2d364a" stroke-width="1"/>
+  <text class="mono" x="809" y="30.5" font-size="10" font-weight="600" fill="#a78bfa" text-anchor="middle">Auto-synced · Top 4</text>
+  <line x1="22" y1="48" x2="874" y2="48" stroke="#21262d" stroke-width="1"/>
+  <rect x="22" y="60" width="418" height="94" rx="10" fill="#151b26" stroke="#242c3d" stroke-width="1"/>
+  <rect x="23" y="72" width="3.5" height="70" rx="1.75" fill="#3178c6"/>
+  <text class="sans" x="38" y="85" font-size="14" font-weight="700" fill="#7dd3fc">offerlab</text>
+  <text class="mono" x="426" y="84" font-size="10.5" fill="#7d8590" text-anchor="end">2026-12</text>
+  <text class="sans" x="38" y="106" font-size="11.5" fill="#9aa5b5">AI 求职兵工厂 · 简历拷打、考点补课与复测闭环</text>
+  <circle cx="42" cy="138" r="4.2" fill="#3178c6"/>
+  <text class="sans" x="52" y="142" font-size="11.5" font-weight="500" fill="#7d8590">TypeScript</text>
+  <text class="mono" x="170" y="142" font-size="11" fill="#7d8590">★ 0</text>
+  <text class="mono" x="228" y="142" font-size="11" fill="#7d8590">⑂ 0</text>
+  <rect x="456" y="60" width="418" height="94" rx="10" fill="#151b26" stroke="#242c3d" stroke-width="1"/>
+  <rect x="457" y="72" width="3.5" height="70" rx="1.75" fill="#e34c26"/>
+  <text class="sans" x="472" y="85" font-size="14" font-weight="700" fill="#7dd3fc">public-apis-playground</text>
+  <text class="mono" x="860" y="84" font-size="10.5" fill="#7d8590" text-anchor="end">2026-09</text>
+  <text class="sans" x="472" y="106" font-size="11.5" fill="#9aa5b5">API 试炼场 · 把 public-apis 的 1826 个公开 API 变成</text>
+  <text class="sans" x="472" y="122" font-size="11.5" fill="#9aa5b5">能直接点出结果的调试试台（数据源自 public-apis/publi…</text>
+  <circle cx="476" cy="138" r="4.2" fill="#e34c26"/>
+  <text class="sans" x="486" y="142" font-size="11.5" font-weight="500" fill="#7d8590">HTML</text>
+  <text class="mono" x="604" y="142" font-size="11" fill="#7d8590">★ 0</text>
+  <text class="mono" x="662" y="142" font-size="11" fill="#7d8590">⑂ 0</text>
+  <rect x="22" y="168" width="418" height="94" rx="10" fill="#151b26" stroke="#242c3d" stroke-width="1"/>
+  <rect x="23" y="180" width="3.5" height="70" rx="1.75" fill="#f1e05a"/>
+  <text class="sans" x="38" y="193" font-size="14" font-weight="700" fill="#7dd3fc">DeepSeek-Harness-Core</text>
+  <text class="mono" x="426" y="192" font-size="10.5" fill="#7d8590" text-anchor="end">2026-08</text>
+  <text class="sans" x="38" y="214" font-size="11.5" fill="#9aa5b5">DeepSeek Harness Core（DHC）· AI 人格核心进化插件</text>
+  <circle cx="42" cy="246" r="4.2" fill="#f1e05a"/>
+  <text class="sans" x="52" y="250" font-size="11.5" font-weight="500" fill="#7d8590">JavaScript</text>
+  <text class="mono" x="170" y="250" font-size="11" fill="#7d8590">★ 0</text>
+  <text class="mono" x="228" y="250" font-size="11" fill="#7d8590">⑂ 0</text>
+  <rect x="456" y="168" width="418" height="94" rx="10" fill="#151b26" stroke="#242c3d" stroke-width="1"/>
+  <rect x="457" y="180" width="3.5" height="70" rx="1.75" fill="#f1e05a"/>
+  <text class="sans" x="472" y="193" font-size="14" font-weight="700" fill="#7dd3fc">TripAgent</text>
+  <text class="mono" x="860" y="192" font-size="10.5" fill="#7d8590" text-anchor="end">2026-05</text>
+  <text class="sans" x="472" y="214" font-size="11.5" fill="#9aa5b5">This is city travel trace plan.</text>
+  <circle cx="476" cy="246" r="4.2" fill="#f1e05a"/>
+  <text class="sans" x="486" y="250" font-size="11.5" font-weight="500" fill="#7d8590">JavaScript</text>
+  <text class="mono" x="604" y="250" font-size="11" fill="#7d8590">★ 0</text>
+  <text class="mono" x="662" y="250" font-size="11" fill="#7d8590">⑂ 0</text>
+</svg>

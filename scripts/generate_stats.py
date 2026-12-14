@@ -1,223 +1,487 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-生成 GitHub 个人主页用的统计 SVG。
+Generate dual-theme (dark & light) GitHub Profile SVG cards locally.
 
-为什么需要它：github-readme-stats.vercel.app / github-readme-trophy.vercel.app
-在国内网络下经常连不上（curl 返回 000），导致主页大片图片裂开。
-这里改成：Actions 里抓 GitHub API -> 本地生成 SVG -> 提交回仓库 -> 用 jsDelivr 加载。
-全程不依赖任何第三方渲染服务。
+Why local SVG generation:
+Third-party Vercel card services are frequently unreachable in mainland China.
+This script fetches live GitHub API data in GitHub Actions, renders bespoke
+dark & light SVGs into output/, commits them back, and serves them via jsDelivr.
 
-用法：
+Usage:
     GITHUB_TOKEN=xxx python3 scripts/generate_stats.py
-输出到 output/ 目录。
 """
 
 import json
 import os
 import pathlib
+import time
 import urllib.request
 from datetime import datetime, timezone
 
-USER = "LambdaJoker"
+USER = "RandomGlow"
 DISPLAY = "RandomGlow"
+PROFILE_REPOS = {USER.lower(), "lambdajoker"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
 
+REPO_DESC_FALLBACKS = {
+    "offerlab": "AI 求职兵工厂 · 简历拷打、考点补课与复测闭环",
+    "lambdabot": "Python + Vue 打造的日常效率与自动化机器人",
+    "websupervisor-microservice-v2": "基于 Go 构建的微服务后端架构与服务治理实践",
+}
+
 LANG_COLORS = {
-    "Go": "#00ADD8", "Python": "#3572A5", "Java": "#b07219",
-    "JavaScript": "#f1e05a", "TypeScript": "#2b7489", "HTML": "#e34c26",
-    "CSS": "#563d7c", "Shell": "#89e051", "Dockerfile": "#384d54",
-    "Vue": "#41b883", "C++": "#f34b7d", "C": "#555555", "Rust": "#dea584",
+    "Go": "#00ADD8",
+    "Python": "#3572A5",
+    "Java": "#b07219",
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "HTML": "#e34c26",
+    "CSS": "#7c5cff",
+    "Shell": "#89e051",
+    "Dockerfile": "#384d54",
+    "Vue": "#41b883",
+    "C++": "#f34b7d",
+    "C": "#555555",
+    "Rust": "#dea584",
+    "Batchfile": "#c1f12e",
 }
 FALLBACK_COLOR = "#8b949e"
-ACCENT = "#7c5cff"
+
+THEMES = {
+    "dark": {
+        "bg_start": "#0d1117",
+        "bg_end": "#111827",
+        "border": "#262d3d",
+        "divider": "#21262d",
+        "tile_bg": "#151b26",
+        "tile_border": "#242c3d",
+        "pill_bg": "#161d2f",
+        "pill_border": "#2d364a",
+        "pill_text": "#a78bfa",
+        "track": "#1f2937",
+        "title": "#f0f6fc",
+        "text": "#e6edf3",
+        "secondary": "#9aa5b5",
+        "muted": "#7d8590",
+        "link": "#7dd3fc",
+        "accent_a": "#7c5cff",
+        "accent_b": "#38bdf8",
+    },
+    "light": {
+        "bg_start": "#ffffff",
+        "bg_end": "#f8f9fe",
+        "border": "#d8dee9",
+        "divider": "#e5e7eb",
+        "tile_bg": "#f6f8fc",
+        "tile_border": "#e2e8f0",
+        "pill_bg": "#f3f0ff",
+        "pill_border": "#d8ccff",
+        "pill_text": "#5b21b6",
+        "track": "#e2e8f0",
+        "title": "#1f2328",
+        "text": "#1e293b",
+        "secondary": "#475569",
+        "muted": "#64748b",
+        "link": "#4f46e5",
+        "accent_a": "#6d4aff",
+        "accent_b": "#0ea5e9",
+    },
+}
+
+FONT_SANS = "'Segoe UI','PingFang SC','Microsoft YaHei',-apple-system,Helvetica,Arial,sans-serif"
+FONT_MONO = "'JetBrains Mono','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 
 
 def api(path):
     token = os.environ.get("GITHUB_TOKEN", "")
-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "profile-stats-bot"}
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "randomglow-profile-stats",
+        "Connection": "close",
+    }
     if token:
         headers["Authorization"] = "Bearer " + token
-    req = urllib.request.Request("https://api.github.com" + path, headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.load(resp)
+    last_err = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request("https://api.github.com" + path, headers=headers)
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except Exception as e:
+            last_err = e
+            if attempt < 2:
+                time.sleep(1.5)
+    raise last_err
 
 
-FONT = "'Segoe UI','PingFang SC','Microsoft YaHei',Helvetica,Arial,sans-serif"
-
-STYLE = """<style>
-.bg{fill:#ffffff;stroke:#d0d7de;stroke-width:1}
-.card{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1}
-.title{__F__;font-size:15px;font-weight:600;fill:#1f2328}
-.label{__F__;font-size:13px;fill:#57606a}
-.value{__F__;font-size:13px;font-weight:600;fill:#1f2328}
-.muted{__F__;font-size:11px;fill:#8c959f}
-.repo{__F__;font-size:14px;font-weight:600;fill:#0969da}
-.desc{__F__;font-size:11px;fill:#57606a}
-.meta{__F__;font-size:11px;fill:#57606a}
-@media (prefers-color-scheme:dark){
-.bg{fill:#0d1117;stroke:#30363d}
-.card{fill:#161b22;stroke:#30363d}
-.title{fill:#c9d1d9}.label{fill:#8b949e}.value{fill:#e6edf3}
-.muted{fill:#6e7681}.repo{fill:#58a6ff}.desc{fill:#8b949e}.meta{fill:#8b949e}
-}
-</style>""".replace("__F__", "font-family:" + FONT)
-
-
-def dwidth(s):
-    """中文按 2 个字符宽度算"""
-    return sum(2 if ord(c) > 0x2E80 else 1 for c in s)
+def char_width(ch):
+    return 2 if ord(ch) > 0x2E80 else 1
 
 
 def clip(text, limit):
-    """按显示宽度截断，超了加省略号"""
     out, w = "", 0
     for ch in text:
-        cw = 2 if ord(ch) > 0x2E80 else 1
+        cw = char_width(ch)
         if w + cw > limit:
-            return out + "…"
+            return out.rstrip() + "…"
         out += ch
         w += cw
     return out
 
 
+def wrap_two_lines(text, limit):
+    text = " ".join((text or "").split())
+    if not text:
+        return "", ""
+    line1, w, idx = "", 0, 0
+    for i, ch in enumerate(text):
+        cw = char_width(ch)
+        if w + cw > limit:
+            break
+        line1 += ch
+        w += cw
+        idx = i + 1
+    else:
+        return line1, ""
+
+    if (
+        0 < idx < len(text)
+        and text[idx - 1].isascii()
+        and text[idx - 1].isalnum()
+        and text[idx].isascii()
+        and text[idx].isalnum()
+    ):
+        last_space = line1.rfind(" ")
+        if last_space >= len(line1) // 2:
+            idx = last_space + 1
+            line1 = line1[:last_space]
+
+    rest = text[idx:].lstrip()
+    return line1.rstrip(), clip(rest, limit)
+
+
 def esc(s):
-    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
-def svg(w, h, body):
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-        f'viewBox="0 0 {w} {h}" role="img" aria-label="stats">{STYLE}{body}</svg>\n'
+        (s or "")
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
     )
 
 
-# ---------------------------------------------------------------- stats
-def build_stats(user, repos, stars, forks):
-    rows = [
-        ("Total Stars", stars, "#e3b341"),
-        ("Total Repos", user["public_repos"], ACCENT),
-        ("Total Forks", forks, "#3fb950"),
-        ("Followers", user["followers"], "#a371f7"),
-        ("Following", user["following"], "#58a6ff"),
-        ("Public Gists", user["public_gists"], "#f778ba"),
-    ]
-    body = ['<rect class="bg" x="0.5" y="0.5" width="479" height="179" rx="10"/>']
-    body.append(f'<text class="title" x="24" y="38">{esc(DISPLAY)}\'s GitHub Stats</text>')
-    body.append('<line x1="24" y1="52" x2="456" y2="52" stroke="#d0d7de" stroke-opacity="0.6"/>')
-    for i, (label, val, color) in enumerate(rows):
-        col, row = i % 2, i // 2
-        x = 24 + col * 224
-        y = 84 + row * 34
-        body.append(f'<circle cx="{x + 5}" cy="{y - 4}" r="5" fill="{color}"/>')
-        body.append(f'<text class="label" x="{x + 18}" y="{y}">{label}:</text>')
-        body.append(f'<text class="value" x="{x + 196}" y="{y}" text-anchor="end">{val}</text>')
+def svg_wrap(w, h, theme_key, label, defs_extra, body):
+    t = THEMES[theme_key]
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}">\n'
+        f"  <defs>\n"
+        f'    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">\n'
+        f'      <stop offset="0%" stop-color="{t["bg_start"]}"/>\n'
+        f'      <stop offset="100%" stop-color="{t["bg_end"]}"/>\n'
+        f"    </linearGradient>\n"
+        f'    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">\n'
+        f'      <stop offset="0%" stop-color="{t["accent_a"]}"/>\n'
+        f'      <stop offset="100%" stop-color="{t["accent_b"]}"/>\n'
+        f"    </linearGradient>\n"
+        f"{defs_extra}"
+        f"    <style>\n"
+        f"      .sans {{ font-family: {FONT_SANS}; }}\n"
+        f"      .mono {{ font-family: {FONT_MONO}; }}\n"
+        f"    </style>\n"
+        f"  </defs>\n"
+        f'  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="14" '
+        f'fill="url(#bg)" stroke="{t["border"]}" stroke-width="1.2"/>\n'
+        f"{body}\n"
+        f"</svg>\n"
+    )
+
+
+# ---------------------------------------------------------------- stats (440x236)
+def build_stats(user, repos, stars, lang_bytes, theme_key):
+    t = THEMES[theme_key]
+    w, h = 440, 236
+    created = datetime.strptime(user["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    body.append(f'<text class="muted" x="24" y="168">updated {today} · generated locally</text>')
-    return svg(480, 180, "".join(body))
+
+    tiles = [
+        ("Public Repos", str(user["public_repos"]), "#7c5cff"),
+        ("Original", str(len(repos)), "#38bdf8"),
+        ("Languages", str(len(lang_bytes)), "#34d399"),
+        ("Followers", str(user["followers"]), "#f472b6"),
+        ("Total Stars", str(stars), "#fbbf24"),
+        ("Active Since", created.strftime("%Y"), "#60a5fa"),
+    ]
+
+    parts = [
+        f'  <rect x="22" y="19" width="4" height="16" rx="2" fill="url(#accent)"/>',
+        f'  <text class="sans" x="34" y="32" font-size="14" font-weight="700" fill="{t["title"]}">{esc(DISPLAY)} Telemetry</text>',
+        f'  <rect x="330" y="17" width="88" height="20" rx="10" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>',
+        f'  <text class="mono" x="374" y="30.5" font-size="10" font-weight="600" fill="{t["pill_text"]}" text-anchor="middle">{today}</text>',
+        f'  <line x1="22" y1="48" x2="418" y2="48" stroke="{t["divider"]}" stroke-width="1"/>',
+    ]
+
+    tw, th, gx, gy = 124, 66, 12, 12
+    for i, (label, val, color) in enumerate(tiles):
+        col, row = i % 3, i // 3
+        x = 22 + col * (tw + gx)
+        y = 60 + row * (th + gy)
+        parts.append(
+            f'  <rect x="{x}" y="{y}" width="{tw}" height="{th}" rx="10" '
+            f'fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
+        )
+        parts.append(f'  <rect x="{x + 12}" y="{y + 11}" width="22" height="3" rx="1.5" fill="{color}"/>')
+        parts.append(
+            f'  <text class="mono" x="{x + 12}" y="{y + 40}" font-size="20" font-weight="700" fill="{t["text"]}">{esc(val)}</text>'
+        )
+        parts.append(
+            f'  <text class="sans" x="{x + 12}" y="{y + 56}" font-size="11" fill="{t["muted"]}">{esc(label)}</text>'
+        )
+
+    parts.append(
+        f'  <text class="mono" x="22" y="224" font-size="10" fill="{t["muted"]}">Synced via GitHub Actions · Local SVG</text>'
+    )
+    return svg_wrap(w, h, theme_key, f"{DISPLAY} GitHub Stats", "", "\n".join(parts))
 
 
-# ---------------------------------------------------------------- langs
-def build_langs(lang_bytes):
+# ---------------------------------------------------------------- langs (440x236)
+def build_langs(repos, lang_bytes, theme_key):
+    t = THEMES[theme_key]
+    w, h = 440, 236
     total = sum(lang_bytes.values()) or 1
     items = sorted(lang_bytes.items(), key=lambda kv: kv[1], reverse=True)[:6]
-    h = 62 + len(items) * 30
-    body = ['<rect class="bg" x="0.5" y="0.5" width="479" height="%d" rx="10"/>' % (h - 1)]
-    body.append('<text class="title" x="24" y="38">Top Languages</text>')
-    body.append('<line x1="24" y1="52" x2="456" y2="52" stroke="#d0d7de" stroke-opacity="0.6"/>')
+
+    defs_extra = '    <clipPath id="barClip"><rect x="22" y="60" width="396" height="11" rx="5.5"/></clipPath>\n'
+
+    parts = [
+        f'  <rect x="22" y="19" width="4" height="16" rx="2" fill="url(#accent)"/>',
+        f'  <text class="sans" x="34" y="32" font-size="14" font-weight="700" fill="{t["title"]}">Top Languages</text>',
+        f'  <rect x="330" y="17" width="88" height="20" rx="10" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>',
+        f'  <text class="mono" x="374" y="30.5" font-size="10" font-weight="600" fill="{t["pill_text"]}" text-anchor="middle">{len(lang_bytes)} langs</text>',
+        f'  <line x1="22" y1="48" x2="418" y2="48" stroke="{t["divider"]}" stroke-width="1"/>',
+        f'  <rect x="22" y="60" width="396" height="11" rx="5.5" fill="{t["track"]}"/>',
+    ]
+
+    # Stacked bar
+    seg_x = 22.0
+    bar_parts = ['  <g clip-path="url(#barClip)">']
+    shown_total = sum(v for _, v in items) or 1
     for i, (name, nb) in enumerate(items):
-        pct = nb / total * 100
-        y = 76 + i * 30
+        seg_w = (nb / shown_total) * 396.0
+        if i == len(items) - 1:
+            seg_w = max(0.0, 418.0 - seg_x)
         color = LANG_COLORS.get(name, FALLBACK_COLOR)
-        body.append(f'<text class="label" x="24" y="{y + 4}">{esc(clip(name, 14))}</text>')
-        body.append(f'<rect class="card" x="120" y="{y - 6}" width="280" height="10" rx="5"/>')
-        body.append(
-            f'<rect x="120" y="{y - 6}" width="{max(4, int(280 * pct / 100))}" height="10" rx="5" fill="{color}"/>'
+        bar_parts.append(
+            f'    <rect x="{seg_x:.1f}" y="60" width="{max(2.0, seg_w - 1.2):.1f}" height="11" fill="{color}"/>'
         )
-        body.append(f'<text class="muted" x="456" y="{y + 4}" text-anchor="end">{pct:.1f}%</text>')
-    return svg(480, h, "".join(body))
+        seg_x += seg_w
+    bar_parts.append("  </g>")
+    parts.extend(bar_parts)
+
+    # 2 cols x 3 rows breakdown
+    cw, gx = 190, 16
+    for i, (name, nb) in enumerate(items):
+        col, row = i % 2, i // 2
+        x = 22 + col * (cw + gx)
+        y = 100 + row * 38
+        pct = nb / total * 100
+        color = LANG_COLORS.get(name, FALLBACK_COLOR)
+        parts.append(f'  <circle cx="{x + 5}" cy="{y - 4}" r="4.5" fill="{color}"/>')
+        parts.append(
+            f'  <text class="sans" x="{x + 16}" y="{y}" font-size="12.5" font-weight="600" fill="{t["text"]}">{esc(clip(name, 14))}</text>'
+        )
+        parts.append(
+            f'  <text class="mono" x="{x + cw}" y="{y}" font-size="11.5" font-weight="600" fill="{t["secondary"]}" text-anchor="end">{pct:.1f}%</text>'
+        )
+        parts.append(f'  <rect x="{x}" y="{y + 8}" width="{cw}" height="4" rx="2" fill="{t["track"]}"/>')
+        parts.append(
+            f'  <rect x="{x}" y="{y + 8}" width="{max(4, int(cw * pct / 100))}" height="4" rx="2" fill="{color}"/>'
+        )
+
+    parts.append(
+        f'  <text class="mono" x="22" y="224" font-size="10" fill="{t["muted"]}">Across {len(repos)} original repositories</text>'
+    )
+    return svg_wrap(w, h, theme_key, "Top Languages", defs_extra, "\n".join(parts))
 
 
-# ---------------------------------------------------------------- repos
-def build_repos(picked):
-    cw, ch, gap, pad = 238, 106, 14, 14
-    w = cw * 2 + gap + pad * 2
-    h = ch * 2 + gap + pad * 2
-    body = [f'<rect class="bg" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>']
+# ---------------------------------------------------------------- repos (896x280)
+def build_repos(picked, repo_top_lang, theme_key):
+    t = THEMES[theme_key]
+    w, h = 896, 280
+    cw, ch, gx, gy = 418, 94, 16, 14
+
+    parts = [
+        f'  <rect x="22" y="19" width="4" height="16" rx="2" fill="url(#accent)"/>',
+        f'  <text class="sans" x="34" y="32" font-size="14" font-weight="700" fill="{t["title"]}">Recently Active Repositories</text>',
+        f'  <rect x="744" y="17" width="130" height="20" rx="10" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>',
+        f'  <text class="mono" x="809" y="30.5" font-size="10" font-weight="600" fill="{t["pill_text"]}" text-anchor="middle">Auto-synced · Top 4</text>',
+        f'  <line x1="22" y1="48" x2="874" y2="48" stroke="{t["divider"]}" stroke-width="1"/>',
+    ]
+
     for i, r in enumerate(picked):
         col, row = i % 2, i // 2
-        x = pad + col * (cw + gap)
-        y = pad + row * (ch + gap)
-        body.append(f'<rect class="card" x="{x}" y="{y}" width="{cw}" height="{ch}" rx="8"/>')
-        body.append(f'<text class="repo" x="{x + 14}" y="{y + 26}">{esc(clip(r["name"], 22))}</text>')
-        desc = r.get("description") or "一个正在生长的项目"
-        body.append(f'<text class="desc" x="{x + 14}" y="{y + 46}">{esc(clip(desc, 30))}</text>')
-        body.append(f'<text class="desc" x="{x + 14}" y="{y + 62}">{esc(clip(desc[len(clip(desc, 30)) - 1:], 30))}</text>')
-        lang = r.get("language") or "—"
+        x = 22 + col * (cw + gx)
+        y = 60 + row * (ch + gy)
+
+        name = r["name"]
+        lang = r.get("language") or repo_top_lang.get(name) or "—"
         color = LANG_COLORS.get(lang, FALLBACK_COLOR)
-        body.append(f'<circle cx="{x + 19}" cy="{y + 84}" r="5" fill="{color}"/>')
-        body.append(f'<text class="meta" x="{x + 30}" y="{y + 88}">{esc(lang)}</text>')
-        body.append(f'<text class="meta" x="{x + 118}" y="{y + 88}">★ {r["stargazers_count"]}</text>')
-        body.append(f'<text class="meta" x="{x + 168}" y="{y + 88}">⑂ {r["forks_count"]}</text>')
-    return svg(w, h, "".join(body))
+        raw_desc = (r.get("description") or "").strip() or REPO_DESC_FALLBACKS.get(
+            name.lower(), "持续迭代中的开源项目"
+        )
+        line1, line2 = wrap_two_lines(raw_desc, 52)
+        pushed = (r.get("pushed_at") or r.get("updated_at") or "")[:7]
+
+        parts.append(
+            f'  <rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="10" '
+            f'fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
+        )
+        parts.append(
+            f'  <rect x="{x + 1}" y="{y + 12}" width="3.5" height="{ch - 24}" rx="1.75" fill="{color}"/>'
+        )
+        parts.append(
+            f'  <text class="sans" x="{x + 16}" y="{y + 25}" font-size="14" font-weight="700" fill="{t["link"]}">{esc(clip(name, 30))}</text>'
+        )
+        if pushed:
+            parts.append(
+                f'  <text class="mono" x="{x + cw - 14}" y="{y + 24}" font-size="10.5" fill="{t["muted"]}" text-anchor="end">{esc(pushed)}</text>'
+            )
+        parts.append(
+            f'  <text class="sans" x="{x + 16}" y="{y + 46}" font-size="11.5" fill="{t["secondary"]}">{esc(line1)}</text>'
+        )
+        if line2:
+            parts.append(
+                f'  <text class="sans" x="{x + 16}" y="{y + 62}" font-size="11.5" fill="{t["secondary"]}">{esc(line2)}</text>'
+            )
+
+        parts.append(f'  <circle cx="{x + 20}" cy="{y + 78}" r="4.2" fill="{color}"/>')
+        parts.append(
+            f'  <text class="sans" x="{x + 30}" y="{y + 82}" font-size="11.5" font-weight="500" fill="{t["muted"]}">{esc(lang)}</text>'
+        )
+        parts.append(
+            f'  <text class="mono" x="{x + 148}" y="{y + 82}" font-size="11" fill="{t["muted"]}">★ {r["stargazers_count"]}</text>'
+        )
+        parts.append(
+            f'  <text class="mono" x="{x + 206}" y="{y + 82}" font-size="11" fill="{t["muted"]}">⑂ {r["forks_count"]}</text>'
+        )
+
+    return svg_wrap(w, h, theme_key, "Recently Active Repositories", "", "\n".join(parts))
 
 
-# ---------------------------------------------------------------- milestones
-def build_milestones(user, repos, lang_bytes):
+# ---------------------------------------------------------------- milestones (896x134)
+def build_milestones(user, repos, lang_bytes, theme_key):
+    t = THEMES[theme_key]
+    w, h = 896, 134
     created = datetime.strptime(user["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     days = (datetime.now(timezone.utc) - created).days
+    years = max(1, days // 365)
+
     items = [
-        ("GitHub 年龄", f"{days // 365} 年", f"{days} 天", ACCENT),
-        ("仓库", str(len(repos)), "个原创", "#58a6ff"),
-        ("语言", str(len(lang_bytes)), "种在用", "#3fb950"),
-        ("最早提交", created.strftime("%Y"), "入坑年份", "#e3b341"),
+        (f"{years}年+", f"GitHub 年龄 · {days} 天", "#7c5cff", "spark"),
+        (f"{len(repos)} 个", "原创仓库 · 持续构建", "#38bdf8", "code"),
+        (f"{len(lang_bytes)} 种", "活跃语言 · 全栈实践", "#34d399", "layers"),
+        (created.strftime("%Y"), "入坑年份 · 旅程起点", "#fbbf24", "flag"),
     ]
-    cw, gap, pad = 110, 12, 14
-    w = cw * len(items) + gap * (len(items) - 1) + pad * 2
-    h = 128
-    body = [f'<rect class="bg" x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>']
-    body.append('<text class="title" x="24" y="38">Milestones</text>')
-    body.append('<line x1="24" y1="52" x2="%d" y2="52" stroke="#d0d7de" stroke-opacity="0.6"/>' % (w - 24))
-    for i, (label, big, small, color) in enumerate(items):
-        x = pad + i * (cw + gap)
-        body.append(f'<circle cx="{x + cw / 2}" cy="82" r="26" fill="{color}" fill-opacity="0.15"/>')
-        body.append(f'<circle cx="{x + cw / 2}" cy="82" r="26" fill="none" stroke="{color}" stroke-width="1.5"/>')
-        body.append(
-            f'<text class="value" x="{x + cw / 2}" y="86" text-anchor="middle" font-size="14">{esc(big)}</text>'
+
+    parts = [
+        f'  <rect x="22" y="17" width="4" height="15" rx="2" fill="url(#accent)"/>',
+        f'  <text class="sans" x="34" y="29" font-size="13.5" font-weight="700" fill="{t["title"]}">Milestones &amp; Journey</text>',
+        f'  <rect x="786" y="14" width="88" height="20" rx="10" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1"/>',
+        f'  <text class="mono" x="830" y="27.5" font-size="10" font-weight="600" fill="{t["pill_text"]}" text-anchor="middle">Since {created.strftime("%Y")}</text>',
+        f'  <line x1="22" y1="43" x2="874" y2="43" stroke="{t["divider"]}" stroke-width="1"/>',
+    ]
+
+    cw, ch, gx = 202, 64, 14
+    for i, (big, sub, color, icon) in enumerate(items):
+        x = 23 + i * (cw + gx)
+        y = 54
+        cx, cy = x + 28, y + 32
+        parts.append(
+            f'  <rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="10" '
+            f'fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
         )
-        body.append(f'<text x="{x + cw / 2}" y="122" text-anchor="middle" '
-                    f'font-family="{FONT}" font-size="11" fill="#8b949e">{esc(label)}</text>')
-    return svg(w, h, "".join(body))
+        parts.append(f'  <circle cx="{cx}" cy="{cy}" r="16" fill="{color}" fill-opacity="0.14"/>')
+        parts.append(f'  <circle cx="{cx}" cy="{cy}" r="16" fill="none" stroke="{color}" stroke-opacity="0.45" stroke-width="1.2"/>')
+
+        if icon == "spark":
+            parts.append(
+                f'  <path d="M{cx} {cy - 7} L{cx + 2} {cy - 2} L{cx + 7} {cy} L{cx + 2} {cy + 2} '
+                f'L{cx} {cy + 7} L{cx - 2} {cy + 2} L{cx - 7} {cy} L{cx - 2} {cy - 2} Z" fill="{color}"/>'
+            )
+        elif icon == "code":
+            parts.append(
+                f'  <path d="M{cx - 3} {cy - 5} L{cx - 8} {cy} L{cx - 3} {cy + 5} '
+                f'M{cx + 3} {cy - 5} L{cx + 8} {cy} L{cx + 3} {cy + 5}" '
+                f'fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+            )
+        elif icon == "layers":
+            parts.append(
+                f'  <path d="M{cx} {cy - 6} L{cx + 7} {cy - 2} L{cx} {cy + 2} L{cx - 7} {cy - 2} Z '
+                f'M{cx - 7} {cy + 2.5} L{cx} {cy + 6.5} L{cx + 7} {cy + 2.5}" '
+                f'fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+            )
+        else:
+            parts.append(
+                f'  <path d="M{cx - 4} {cy + 6} V{cy - 6} H{cx + 5} L{cx + 3} {cy - 2} L{cx + 5} {cy + 2} H{cx - 4}" '
+                f'fill="none" stroke="{color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'
+            )
+
+        parts.append(
+            f'  <text class="sans" x="{x + 54}" y="{y + 29}" font-size="17" font-weight="700" fill="{t["text"]}">{esc(big)}</text>'
+        )
+        parts.append(
+            f'  <text class="sans" x="{x + 54}" y="{y + 47}" font-size="11" fill="{t["muted"]}">{esc(sub)}</text>'
+        )
+
+    return svg_wrap(w, h, theme_key, "Milestones", "", "\n".join(parts))
 
 
 def main():
     OUT.mkdir(exist_ok=True)
     user = api("/users/" + USER)
     repos = [
-        r for r in api("/users/%s/repos?per_page=100&type=owner" % USER)
-        if not r["fork"] and r["name"] != USER
+        r
+        for r in api("/users/%s/repos?per_page=100&type=owner" % USER)
+        if not r["fork"] and r["name"].lower() not in PROFILE_REPOS
     ]
 
     stars = sum(r["stargazers_count"] for r in repos)
     forks = sum(r["forks_count"] for r in repos)
 
     lang_bytes = {}
+    repo_top_lang = {}
     for r in repos:
         try:
-            for k, v in api("/repos/%s/%s/languages" % (USER, r["name"])).items():
-                lang_bytes[k] = lang_bytes.get(k, 0) + v
+            langs = api("/repos/%s/%s/languages" % (USER, r["name"]))
+            if langs:
+                repo_top_lang[r["name"]] = max(langs.items(), key=lambda kv: kv[1])[0]
+                for k, v in langs.items():
+                    lang_bytes[k] = lang_bytes.get(k, 0) + v
         except Exception as e:
             print("skip languages of", r["name"], e)
 
     picked = sorted(repos, key=lambda r: r.get("pushed_at") or "", reverse=True)[:4]
 
-    (OUT / "stats.svg").write_text(build_stats(user, repos, stars, forks), encoding="utf-8")
-    (OUT / "langs.svg").write_text(build_langs(lang_bytes), encoding="utf-8")
-    (OUT / "repos.svg").write_text(build_repos(picked), encoding="utf-8")
-    (OUT / "milestones.svg").write_text(build_milestones(user, repos, lang_bytes), encoding="utf-8")
+    for theme in ("dark", "light"):
+        (OUT / f"stats-{theme}.svg").write_text(
+            build_stats(user, repos, stars, lang_bytes, theme), encoding="utf-8"
+        )
+        (OUT / f"langs-{theme}.svg").write_text(
+            build_langs(repos, lang_bytes, theme), encoding="utf-8"
+        )
+        (OUT / f"repos-{theme}.svg").write_text(
+            build_repos(picked, repo_top_lang, theme), encoding="utf-8"
+        )
+        (OUT / f"milestones-{theme}.svg").write_text(
+            build_milestones(user, repos, lang_bytes, theme), encoding="utf-8"
+        )
 
-    print("stars=%d forks=%d repos=%d langs=%d" % (stars, forks, len(repos), len(lang_bytes)))
+    print(
+        "user=%s stars=%d forks=%d repos=%d langs=%d"
+        % (USER, stars, forks, len(repos), len(lang_bytes))
+    )
     for f in sorted(OUT.glob("*.svg")):
         print("  ->", f.name, f.stat().st_size, "bytes")
 

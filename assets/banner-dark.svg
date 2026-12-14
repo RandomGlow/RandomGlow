@@ -1,66 +1,157 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="RandomGlow banner">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="268" viewBox="0 0 960 268" role="img" aria-label="RandomGlow — AI Full-Stack Developer">
   <defs>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="958" height="266" rx="18"/>
+    </clipPath>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="55%" stop-color="#141a2e"/>
-      <stop offset="100%" stop-color="#2a1b3d"/>
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="52%" stop-color="#11182c"/>
+      <stop offset="100%" stop-color="#1b1433"/>
     </linearGradient>
-    <radialGradient id="glow" cx="78%" cy="18%" r="62%">
-      <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.42"/>
+    <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#7c5cff" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#7c5cff" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="txt" x1="0" y1="0" x2="1" y2="0">
+    <radialGradient id="glowCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f472b6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f472b6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="100%" stop-color="#b9a6ff"/>
+      <stop offset="58%" stop-color="#d8ccff"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
     </linearGradient>
-    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#7c5cff"/>
-      <stop offset="100%" stop-color="#58a6ff"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#f472b6"/>
     </linearGradient>
-    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M30 0H0V30" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#30363d" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.45"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
     </pattern>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
     <style>
-      .pulse { animation: pulse 2.8s ease-in-out infinite; transform-origin: 730px 105px; }
+      .f-sans { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif; }
+      .f-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .pulse { animation: pulse 3.2s ease-in-out infinite; transform-origin: 768px 146px; }
       @keyframes pulse {
-        0%, 100% { opacity: 0.25; transform: scale(1); }
-        50%      { opacity: 0.7;  transform: scale(1.35); }
+        0%, 100% { opacity: 0.22; transform: scale(1); }
+        50%      { opacity: 0.62; transform: scale(1.26); }
       }
-      .dash { stroke-dasharray: 5 7; animation: flow 3s linear infinite; }
+      .dotPulse { animation: dotPulse 2.2s ease-in-out infinite; }
+      @keyframes dotPulse {
+        0%, 100% { opacity: 0.55; }
+        50%      { opacity: 1; }
+      }
+      .dash { stroke-dasharray: 5 7; animation: flow 3.4s linear infinite; }
       @keyframes flow { to { stroke-dashoffset: -24; } }
+      .orbit { stroke-dasharray: 4 8; animation: orbitFlow 12s linear infinite; }
+      @keyframes orbitFlow { to { stroke-dashoffset: -48; } }
+      .orbitRev { stroke-dasharray: 3 6; animation: orbitRev 9s linear infinite; }
+      @keyframes orbitRev { to { stroke-dashoffset: 36; } }
     </style>
   </defs>
 
-  <rect width="900" height="220" fill="url(#bg)"/>
-  <rect width="900" height="220" fill="url(#grid)"/>
-  <circle cx="700" cy="55" r="200" fill="url(#glow)"/>
+  <g clip-path="url(#cardClip)">
+    <!-- Canvas -->
+    <rect x="0" y="0" width="960" height="268" fill="url(#bg)"/>
+    <rect x="0" y="0" width="960" height="268" fill="url(#dotGrid)"/>
 
-  <g stroke="#8b7cff" stroke-opacity="0.35" stroke-width="1.2" fill="none">
-    <path class="dash" d="M730 105 L 640 78"/>
-    <path class="dash" d="M730 105 L 812 62"/>
-    <path class="dash" d="M730 105 L 692 168"/>
-    <path class="dash" d="M730 105 L 806 158"/>
-    <path class="dash" d="M640 78 L 566 112"/>
-    <path class="dash" d="M812 62 L 868 118"/>
+    <!-- Aurora glow layers -->
+    <circle cx="768" cy="136" r="175" fill="url(#glowViolet)"/>
+    <circle cx="850" cy="196" r="135" fill="url(#glowCyan)"/>
+    <circle cx="670" cy="78" r="110" fill="url(#glowRose)"/>
+    <circle cx="130" cy="240" r="145" fill="url(#glowViolet)" opacity="0.28"/>
+
+    <!-- Top-right live status pill -->
+    <rect x="734" y="26" width="184" height="28" rx="14" fill="#161d2f" fill-opacity="0.88" stroke="#7c5cff" stroke-opacity="0.38" stroke-width="1"/>
+    <circle class="dotPulse" cx="752" cy="40" r="4" fill="#34d399"/>
+    <text class="f-mono" x="764" y="44" font-size="11" font-weight="600" fill="#cbd5e1">Building AI Products</text>
+
+    <!-- Orbital rings & constellation -->
+    <circle class="orbit" cx="768" cy="146" r="82" fill="none" stroke="#a58bff" stroke-opacity="0.28" stroke-width="1.1"/>
+    <circle class="orbitRev" cx="768" cy="146" r="48" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.1"/>
+
+    <g stroke="#8b7cff" stroke-opacity="0.42" stroke-width="1.2" fill="none">
+      <path class="dash" d="M768 146 L 672 110"/>
+      <path class="dash" d="M768 146 L 856 98"/>
+      <path class="dash" d="M768 146 L 690 212"/>
+      <path class="dash" d="M768 146 L 848 206"/>
+      <path class="dash" d="M672 110 L 622 158"/>
+      <path class="dash" d="M856 98 L 908 148"/>
+      <path class="dash" d="M690 212 L 622 158"/>
+      <path class="dash" d="M848 206 L 908 148"/>
+    </g>
+
+    <!-- Satellite nodes -->
+    <g>
+      <circle cx="672" cy="110" r="4.5" fill="#c4b5fd"/>
+      <circle cx="856" cy="98" r="4.5" fill="#7dd3fc"/>
+      <circle cx="690" cy="212" r="4" fill="#f9a8d4"/>
+      <circle cx="848" cy="206" r="4.5" fill="#7dd3fc"/>
+      <circle cx="622" cy="158" r="3.2" fill="#a78bfa" fill-opacity="0.78"/>
+      <circle cx="908" cy="148" r="3.2" fill="#38bdf8" fill-opacity="0.78"/>
+    </g>
+
+    <!-- Luminous center spark (RandomGlow prism core) -->
+    <circle class="pulse" cx="768" cy="146" r="22" fill="#7c5cff"/>
+    <circle cx="768" cy="146" r="14" fill="#1e1b4b" stroke="#c4b5fd" stroke-opacity="0.65" stroke-width="1.2"/>
+    <path d="M768 134 L771.5 142.5 L780 146 L771.5 149.5 L768 158 L764.5 149.5 L756 146 L764.5 142.5 Z" fill="#ffffff" filter="url(#softGlow)"/>
+
+    <!-- Left typography block -->
+    <rect x="52" y="45" width="24" height="3" rx="1.5" fill="url(#accent)"/>
+    <text class="f-mono" x="86" y="51" font-size="11.5" font-weight="600" fill="#a78bfa" letter-spacing="2">HELLO, I'M · AI FULL-STACK DEVELOPER</text>
+
+    <text class="f-sans" x="50" y="114" font-size="52" font-weight="800" fill="url(#titleGrad)" letter-spacing="-0.6">RandomGlow</text>
+
+    <rect x="52" y="128" width="156" height="3.5" rx="1.75" fill="url(#accent)"/>
+
+    <text class="f-sans" x="52" y="160" font-size="16.5" font-weight="500" fill="#cbd5e1">AI 应用开发 · 大模型工程 · 全栈构建者</text>
+
+    <!-- Tech pills -->
+    <g class="f-mono" font-size="11.5" font-weight="600" fill="#e2e8f0" text-anchor="middle">
+      <rect x="52" y="176" width="66" height="25" rx="12.5" fill="#1e293b" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+      <text x="85" y="192.5">Python</text>
+
+      <rect x="126" y="176" width="92" height="25" rx="12.5" fill="#1e293b" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+      <text x="172" y="192.5">TypeScript</text>
+
+      <rect x="226" y="176" width="44" height="25" rx="12.5" fill="#1e293b" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+      <text x="248" y="192.5">Go</text>
+
+      <rect x="278" y="176" width="64" height="25" rx="12.5" fill="#1e293b" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+      <text x="310" y="192.5">React</text>
+
+      <rect x="350" y="176" width="74" height="25" rx="12.5" fill="#1e293b" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
+      <text x="387" y="192.5">FastAPI</text>
+
+      <rect x="432" y="176" width="96" height="25" rx="12.5" fill="#2e1f5e" fill-opacity="0.72" stroke="#7c5cff" stroke-opacity="0.55" stroke-width="1"/>
+      <text x="480" y="192.5" fill="#ddd6fe">LLM &amp; RAG</text>
+    </g>
+
+    <text class="f-mono" x="52" y="232" font-size="12" fill="#8b949e">✦ Turning LLM capabilities into reliable, real-world software</text>
+
+    <!-- Bottom prism bar -->
+    <rect x="0" y="264" width="960" height="4" fill="url(#accent)" fill-opacity="0.85"/>
   </g>
 
-  <g fill="#a58bff">
-    <circle cx="640" cy="78" r="4.5"/>
-    <circle cx="566" cy="112" r="3.5" fill-opacity="0.7"/>
-    <circle cx="812" cy="62" r="4.5"/>
-    <circle cx="868" cy="118" r="3.5" fill-opacity="0.7"/>
-    <circle cx="692" cy="168" r="4"/>
-    <circle cx="806" cy="158" r="4"/>
-  </g>
-
-  <circle class="pulse" cx="730" cy="105" r="16" fill="#7c5cff"/>
-  <circle cx="730" cy="105" r="9" fill="#c4b5fd"/>
-  <circle cx="730" cy="105" r="16" fill="none" stroke="#a58bff" stroke-opacity="0.5" stroke-width="1"/>
-
-  <text x="60" y="103" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="46" font-weight="700" fill="url(#txt)" letter-spacing="0.5">RandomGlow</text>
-  <rect x="62" y="120" width="126" height="4" rx="2" fill="url(#line)"/>
-  <text x="60" y="152" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#8b949e">AI Agent 开发者 · Go / Python / Java / JavaScript</text>
-  <text x="60" y="180" font-family="'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#6e7681">λ building agents that actually run — not just demos</text>
-
-  <rect x="0" y="216" width="900" height="4" fill="url(#line)" fill-opacity="0.7"/>
+  <!-- Crisp outer border -->
+  <rect x="1" y="1" width="958" height="266" rx="18" fill="none" stroke="url(#borderGrad)" stroke-width="1.2"/>
 </svg>
