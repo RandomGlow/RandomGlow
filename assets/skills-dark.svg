@@ -1,9 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="896" height="266" viewBox="0 0 896 266" role="img" aria-label="Core Capabilities &amp; Tech Proficiency">
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="292" viewBox="0 0 896 292" role="img" aria-label="Core Capabilities &amp; Tech Stack">
   <defs>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="894.5" height="290.5" rx="14"/>
+    </clipPath>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0d1117"/>
       <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
+    <radialGradient id="topGlow" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="barViolet" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#7c5cff"/>
       <stop offset="100%" stop-color="#38bdf8"/>
@@ -17,76 +24,106 @@
       <stop offset="100%" stop-color="#f472b6"/>
     </linearGradient>
     <style>
-      .f-sans { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif; }
-      .f-mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .sans { font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Consolas, monospace; }
     </style>
   </defs>
 
-  <rect x="0.75" y="0.75" width="894.5" height="264.5" rx="14" fill="url(#bg)" stroke="#262d3d" stroke-width="1.2"/>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="896" height="292" fill="url(#bg)"/>
+    <rect x="0" y="0" width="896" height="140" fill="url(#topGlow)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="894.5" height="290.5" rx="14" fill="none" stroke="#262d3d" stroke-width="1.2"/>
 
   <!-- Header -->
-  <rect x="26" y="21" width="4" height="16" rx="2" fill="url(#barViolet)"/>
-  <text class="f-sans" x="38" y="34" font-size="14.5" font-weight="700" fill="#f0f6fc">Core Capabilities &amp; Stack</text>
-  <rect x="752" y="18" width="118" height="22" rx="11" fill="#161d2f" stroke="#2d364a" stroke-width="1"/>
-  <text class="f-mono" x="811" y="32.5" font-size="10.5" font-weight="600" fill="#a78bfa" text-anchor="middle">AI · FULL-STACK</text>
-  <line x1="26" y1="50" x2="870" y2="50" stroke="#21262d" stroke-width="1"/>
+  <rect x="26" y="20" width="4" height="16" rx="2" fill="url(#barViolet)"/>
+  <text class="sans" x="38" y="33" font-size="14.5" font-weight="700" fill="#f0f6fc">Core Capabilities &amp; Stack</text>
+  <rect x="752" y="17" width="118" height="22" rx="11" fill="#161d2f" stroke="#2d364a" stroke-width="1"/>
+  <text class="mono" x="811" y="31.5" font-size="10" font-weight="600" fill="#a78bfa" text-anchor="middle">AI · FULL-STACK</text>
+  <line x1="26" y1="48" x2="870" y2="48" stroke="#21262d" stroke-width="1"/>
 
   <!-- Column headers -->
-  <text class="f-mono" x="26" y="74" font-size="11" font-weight="700" fill="#8b949e" letter-spacing="1.4">LANGUAGES &amp; BACKEND</text>
-  <text class="f-mono" x="472" y="74" font-size="11" font-weight="700" fill="#8b949e" letter-spacing="1.4">AI ENGINEERING &amp; INFRA</text>
-  <line x1="448" y1="64" x2="448" y2="242" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
+  <text class="mono" x="26" y="72" font-size="10.5" font-weight="700" fill="#8b949e" letter-spacing="1.4">LANGUAGES &amp; BACKEND</text>
+  <text class="mono" x="472" y="72" font-size="10.5" font-weight="700" fill="#8b949e" letter-spacing="1.4">AI ENGINEERING &amp; INFRA</text>
+  <line x1="448" y1="62" x2="448" y2="236" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
 
   <!-- Left column (x=26..424, barWidth=398) -->
-  <g class="f-sans" font-size="13" font-weight="600" fill="#e6edf3">
-    <!-- Python 88% -->
-    <text x="26" y="102">Python</text>
-    <text class="f-mono" x="424" y="102" font-size="12" fill="#7dd3fc" text-anchor="end">88%</text>
-    <rect x="26" y="111" width="398" height="7" rx="3.5" fill="#1f2937"/>
-    <rect x="26" y="111" width="350" height="7" rx="3.5" fill="url(#barViolet)"/>
+  <g class="sans" font-size="12.8" font-weight="600" fill="#e6edf3">
+    <circle cx="31" cy="95" r="3.5" fill="#7c5cff"/>
+    <text x="42" y="99">Python</text>
+    <text class="mono" x="424" y="99" font-size="11.5" fill="#7dd3fc" text-anchor="end">88%</text>
+    <rect x="26" y="108" width="398" height="7" rx="3.5" fill="#1c2433"/>
+    <rect class="barFill" x="26" y="108" width="350" height="7" rx="3.5" fill="url(#barViolet)"/>
 
-    <!-- TypeScript / JS 85% -->
-    <text x="26" y="144">TypeScript / JavaScript</text>
-    <text class="f-mono" x="424" y="144" font-size="12" fill="#7dd3fc" text-anchor="end">85%</text>
-    <rect x="26" y="153" width="398" height="7" rx="3.5" fill="#1f2937"/>
-    <rect x="26" y="153" width="338" height="7" rx="3.5" fill="url(#barViolet)"/>
+    <circle cx="31" cy="136" r="3.5" fill="#38bdf8"/>
+    <text x="42" y="140">TypeScript / JavaScript</text>
+    <text class="mono" x="424" y="140" font-size="11.5" fill="#7dd3fc" text-anchor="end">85%</text>
+    <rect x="26" y="149" width="398" height="7" rx="3.5" fill="#1c2433"/>
+    <rect class="barFill" x="26" y="149" width="338" height="7" rx="3.5" fill="url(#barViolet)"/>
 
-    <!-- Go 80% -->
-    <text x="26" y="186">Go</text>
-    <text class="f-mono" x="424" y="186" font-size="12" fill="#6ee7b7" text-anchor="end">80%</text>
-    <rect x="26" y="195" width="398" height="7" rx="3.5" fill="#1f2937"/>
-    <rect x="26" y="195" width="318" height="7" rx="3.5" fill="url(#barCyan)"/>
+    <circle cx="31" cy="177" r="3.5" fill="#34d399"/>
+    <text x="42" y="181">Go</text>
+    <text class="mono" x="424" y="181" font-size="11.5" fill="#6ee7b7" text-anchor="end">80%</text>
+    <rect x="26" y="190" width="398" height="7" rx="3.5" fill="#1c2433"/>
+    <rect class="barFill" x="26" y="190" width="318" height="7" rx="3.5" fill="url(#barCyan)"/>
 
-    <!-- Java 72% -->
-    <text x="26" y="228">Java</text>
-    <text class="f-mono" x="424" y="228" font-size="12" fill="#c4b5fd" text-anchor="end">72%</text>
-    <rect x="26" y="237" width="398" height="7" rx="3.5" fill="#1f2937"/>
-    <rect x="26" y="237" width="287" height="7" rx="3.5" fill="url(#barRose)"/>
+    <circle cx="31" cy="218" r="3.5" fill="#f472b6"/>
+    <text x="42" y="222">Java</text>
+    <text class="mono" x="424" y="222" font-size="11.5" fill="#f9a8d4" text-anchor="end">72%</text>
+    <rect x="26" y="231" width="398" height="7" rx="3.5" fill="#1c2433"/>
+    <rect class="barFill" x="26" y="231" width="287" height="7" rx="3.5" fill="url(#barRose)"/>
   </g>
 
   <!-- Right column (x=472..870, barWidth=398) -->
-  <g class="f-sans" font-size="13" font-weight="600" fill="#e6edf3">
-    <!-- LLM Application Dev 88% -->
-    <text x="472" y="102">LLM 应用开发 &amp; API 集成</text>
-    <text class="f-mono" x="870" y="102" font-size="12" fill="#7dd3fc" text-anchor="end">88%</text>
-    <rect x="472" y="111" width="398" height="7" rx="3.5" fill="#1f2937"/>
-    <rect x="472" y="111" width="350" height="7" rx="3.5" fill="url(#barViolet)"/>
+  <g class="sans" font-size="12.8" font-weight="600" fill="#e6edf3">
+    <circle cx="477" cy="95" r="3.5" fill="#7c5cff"/>
+    <text x="488" y="99">LLM 应用开发 &amp; API 集成</text>
+    <text class="mono" x="870" y="99" font-size="11.5" fill="#7dd3fc" text-anchor="end">88%</text>
+    <rect x="472" y="108" width="398" height="7" rx="3.5" fill="#1c2433"/>
+    <rect class="barFill" x="472" y="108" width="350" height="7" rx="3.5" fill="url(#barViolet)"/>
 
-    <!-- RAG & Prompt Engineering 84% -->
-    <text x="472" y="144">RAG 检索增强 &amp; Prompt Engineering</text>
-    <text class="f-mono" x="870" y="144" font-size="12" fill="#7dd3fc" text-anchor="end">84%</text>
-    <rect x="472" y="153" width="398" height="7" rx="3.5" fill="#1f2937"/>
-    <rect x="472" y="153" width="334" height="7" rx="3.5" fill="url(#barViolet)"/>
+    <circle cx="477" cy="136" r="3.5" fill="#38bdf8"/>
+    <text x="488" y="140">RAG 检索增强 &amp; Prompt Engineering</text>
+    <text class="mono" x="870" y="140" font-size="11.5" fill="#7dd3fc" text-anchor="end">84%</text>
+    <rect x="472" y="149" width="398" height="7" rx="3.5" fill="#1c2433"/>
+    <rect class="barFill" x="472" y="149" width="334" height="7" rx="3.5" fill="url(#barViolet)"/>
 
-    <!-- React / Vue / FastAPI 82% -->
-    <text x="472" y="186">React · Vue · FastAPI</text>
-    <text class="f-mono" x="870" y="186" font-size="12" fill="#6ee7b7" text-anchor="end">82%</text>
-    <rect x="472" y="195" width="398" height="7" rx="3.5" fill="#1f2937"/>
-    <rect x="472" y="195" width="326" height="7" rx="3.5" fill="url(#barCyan)"/>
+    <circle cx="477" cy="177" r="3.5" fill="#34d399"/>
+    <text x="488" y="181">React · Vue · FastAPI · Vite</text>
+    <text class="mono" x="870" y="181" font-size="11.5" fill="#6ee7b7" text-anchor="end">82%</text>
+    <rect x="472" y="190" width="398" height="7" rx="3.5" fill="#1c2433"/>
+    <rect class="barFill" x="472" y="190" width="326" height="7" rx="3.5" fill="url(#barCyan)"/>
 
-    <!-- Docker / MySQL / Redis / Linux 72% -->
-    <text x="472" y="228">Docker · MySQL · Redis · Linux</text>
-    <text class="f-mono" x="870" y="228" font-size="12" fill="#c4b5fd" text-anchor="end">72%</text>
-    <rect x="472" y="237" width="398" height="7" rx="3.5" fill="#1f2937"/>
-    <rect x="472" y="237" width="287" height="7" rx="3.5" fill="url(#barRose)"/>
+    <circle cx="477" cy="218" r="3.5" fill="#f472b6"/>
+    <text x="488" y="222">Docker · MySQL · Redis · Linux</text>
+    <text class="mono" x="870" y="222" font-size="11.5" fill="#f9a8d4" text-anchor="end">72%</text>
+    <rect x="472" y="231" width="398" height="7" rx="3.5" fill="#1c2433"/>
+    <rect class="barFill" x="472" y="231" width="287" height="7" rx="3.5" fill="url(#barRose)"/>
+  </g>
+
+  <!-- Bottom Toolbox Strip -->
+  <line x1="26" y1="254" x2="870" y2="254" stroke="#21262d" stroke-width="1"/>
+  <text class="mono" x="26" y="274" font-size="10.5" font-weight="600" fill="#7d8590">TOOLBOX</text>
+  <g class="mono" font-size="10" font-weight="600" fill="#cbd5e1" text-anchor="middle">
+    <rect x="96" y="261" width="68" height="19" rx="9.5" fill="#161d2f" stroke="#2a344a"/>
+    <text x="130" y="273.5">DeepSeek</text>
+    <rect x="172" y="261" width="54" height="19" rx="9.5" fill="#161d2f" stroke="#2a344a"/>
+    <text x="199" y="273.5">Vite 6</text>
+    <rect x="234" y="261" width="76" height="19" rx="9.5" fill="#161d2f" stroke="#2a344a"/>
+    <text x="272" y="273.5">Tailwind</text>
+    <rect x="318" y="261" width="64" height="19" rx="9.5" fill="#161d2f" stroke="#2a344a"/>
+    <text x="350" y="273.5">FastAPI</text>
+    <rect x="390" y="261" width="58" height="19" rx="9.5" fill="#161d2f" stroke="#2a344a"/>
+    <text x="419" y="273.5">Docker</text>
+    <rect x="456" y="261" width="56" height="19" rx="9.5" fill="#161d2f" stroke="#2a344a"/>
+    <text x="484" y="273.5">MySQL</text>
+    <rect x="520" y="261" width="52" height="19" rx="9.5" fill="#161d2f" stroke="#2a344a"/>
+    <text x="546" y="273.5">Redis</text>
+    <rect x="580" y="261" width="52" height="19" rx="9.5" fill="#161d2f" stroke="#2a344a"/>
+    <text x="606" y="273.5">Linux</text>
+    <rect x="640" y="261" width="68" height="19" rx="9.5" fill="#161d2f" stroke="#2a344a"/>
+    <text x="674" y="273.5">NocoBase</text>
+    <rect x="716" y="261" width="154" height="19" rx="9.5" fill="#231c42" stroke="#7c5cff" stroke-opacity="0.45"/>
+    <text x="793" y="273.5" fill="#c4b5fd">GitHub Actions CI/CD</text>
   </g>
 </svg>

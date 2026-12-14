@@ -1,9 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="896" height="280" viewBox="0 0 896 280" role="img" aria-label="Recently Active Repositories">
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="292" viewBox="0 0 896 292" role="img" aria-label="Recently Active Repositories">
   <defs>
+    <clipPath id="cardClip"><rect x="0.75" y="0.75" width="894.5" height="290.5" rx="14"/></clipPath>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#ffffff"/>
       <stop offset="100%" stop-color="#f8f9fe"/>
     </linearGradient>
+    <radialGradient id="topGlow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#6d4aff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#6d4aff" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#6d4aff"/>
       <stop offset="100%" stop-color="#0ea5e9"/>
@@ -13,47 +18,63 @@
       .mono { font-family: 'JetBrains Mono','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="894.5" height="278.5" rx="14" fill="url(#bg)" stroke="#d8dee9" stroke-width="1.2"/>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="896" height="292" fill="url(#bg)"/>
+    <rect x="0" y="0" width="896" height="130" fill="url(#topGlow)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="894.5" height="290.5" rx="14" fill="none" stroke="#d8dee9" stroke-width="1.2"/>
   <rect x="22" y="19" width="4" height="16" rx="2" fill="url(#accent)"/>
   <text class="sans" x="34" y="32" font-size="14" font-weight="700" fill="#1f2328">Recently Active Repositories</text>
   <rect x="744" y="17" width="130" height="20" rx="10" fill="#f3f0ff" stroke="#d8ccff" stroke-width="1"/>
   <text class="mono" x="809" y="30.5" font-size="10" font-weight="600" fill="#5b21b6" text-anchor="middle">Auto-synced · Top 4</text>
   <line x1="22" y1="48" x2="874" y2="48" stroke="#e5e7eb" stroke-width="1"/>
-  <rect x="22" y="60" width="418" height="94" rx="10" fill="#f6f8fc" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="23" y="72" width="3.5" height="70" rx="1.75" fill="#3178c6"/>
-  <text class="sans" x="38" y="85" font-size="14" font-weight="700" fill="#4f46e5">offerlab</text>
-  <text class="mono" x="426" y="84" font-size="10.5" fill="#64748b" text-anchor="end">2026-12</text>
-  <text class="sans" x="38" y="106" font-size="11.5" fill="#475569">AI 求职兵工厂 · 简历拷打、考点补课与复测闭环</text>
-  <circle cx="42" cy="138" r="4.2" fill="#3178c6"/>
-  <text class="sans" x="52" y="142" font-size="11.5" font-weight="500" fill="#64748b">TypeScript</text>
-  <text class="mono" x="170" y="142" font-size="11" fill="#64748b">★ 0</text>
-  <text class="mono" x="228" y="142" font-size="11" fill="#64748b">⑂ 0</text>
-  <rect x="456" y="60" width="418" height="94" rx="10" fill="#f6f8fc" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="457" y="72" width="3.5" height="70" rx="1.75" fill="#e34c26"/>
-  <text class="sans" x="472" y="85" font-size="14" font-weight="700" fill="#4f46e5">public-apis-playground</text>
-  <text class="mono" x="860" y="84" font-size="10.5" fill="#64748b" text-anchor="end">2026-09</text>
-  <text class="sans" x="472" y="106" font-size="11.5" fill="#475569">API 试炼场 · 把 public-apis 的 1826 个公开 API 变成</text>
-  <text class="sans" x="472" y="122" font-size="11.5" fill="#475569">能直接点出结果的调试试台（数据源自 public-apis/publi…</text>
-  <circle cx="476" cy="138" r="4.2" fill="#e34c26"/>
-  <text class="sans" x="486" y="142" font-size="11.5" font-weight="500" fill="#64748b">HTML</text>
-  <text class="mono" x="604" y="142" font-size="11" fill="#64748b">★ 0</text>
-  <text class="mono" x="662" y="142" font-size="11" fill="#64748b">⑂ 0</text>
-  <rect x="22" y="168" width="418" height="94" rx="10" fill="#f6f8fc" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="23" y="180" width="3.5" height="70" rx="1.75" fill="#f1e05a"/>
-  <text class="sans" x="38" y="193" font-size="14" font-weight="700" fill="#4f46e5">DeepSeek-Harness-Core</text>
-  <text class="mono" x="426" y="192" font-size="10.5" fill="#64748b" text-anchor="end">2026-08</text>
-  <text class="sans" x="38" y="214" font-size="11.5" fill="#475569">DeepSeek Harness Core（DHC）· AI 人格核心进化插件</text>
-  <circle cx="42" cy="246" r="4.2" fill="#f1e05a"/>
-  <text class="sans" x="52" y="250" font-size="11.5" font-weight="500" fill="#64748b">JavaScript</text>
-  <text class="mono" x="170" y="250" font-size="11" fill="#64748b">★ 0</text>
-  <text class="mono" x="228" y="250" font-size="11" fill="#64748b">⑂ 0</text>
-  <rect x="456" y="168" width="418" height="94" rx="10" fill="#f6f8fc" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="457" y="180" width="3.5" height="70" rx="1.75" fill="#f1e05a"/>
-  <text class="sans" x="472" y="193" font-size="14" font-weight="700" fill="#4f46e5">TripAgent</text>
-  <text class="mono" x="860" y="192" font-size="10.5" fill="#64748b" text-anchor="end">2026-05</text>
-  <text class="sans" x="472" y="214" font-size="11.5" fill="#475569">This is city travel trace plan.</text>
-  <circle cx="476" cy="246" r="4.2" fill="#f1e05a"/>
-  <text class="sans" x="486" y="250" font-size="11.5" font-weight="500" fill="#64748b">JavaScript</text>
-  <text class="mono" x="604" y="250" font-size="11" fill="#64748b">★ 0</text>
-  <text class="mono" x="662" y="250" font-size="11" fill="#64748b">⑂ 0</text>
+  <rect x="22" y="62" width="418" height="98" rx="12" fill="#f7f9fd" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="23" y="75" width="3.5" height="72" rx="1.75" fill="#3178c6"/>
+  <path d="M38 78 H42 L43.5 79.5 H49 V86 H38 Z" fill="none" stroke="#3178c6" stroke-width="1.35" stroke-linejoin="round"/>
+  <text class="sans" x="55" y="86" font-size="14" font-weight="700" fill="#4f46e5">offerlab</text>
+  <rect x="368" y="73" width="58" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <text class="mono" x="397" y="85.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-12</text>
+  <text class="sans" x="38" y="108" font-size="11.5" fill="#475569">AI 求职兵工厂 · 简历拷打、考点补课与复测闭环</text>
+  <rect x="38" y="134" width="98" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <circle cx="48" cy="143" r="3.8" fill="#3178c6"/>
+  <text class="sans" x="56" y="146.5" font-size="10.5" font-weight="600" fill="#1e293b">TypeScript</text>
+  <text class="mono" x="154" y="146.5" font-size="11" fill="#64748b">★ 0</text>
+  <text class="mono" x="204" y="146.5" font-size="11" fill="#64748b">⑂ 0</text>
+  <rect x="456" y="62" width="418" height="98" rx="12" fill="#f7f9fd" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="457" y="75" width="3.5" height="72" rx="1.75" fill="#e34c26"/>
+  <path d="M472 78 H476 L477.5 79.5 H483 V86 H472 Z" fill="none" stroke="#e34c26" stroke-width="1.35" stroke-linejoin="round"/>
+  <text class="sans" x="489" y="86" font-size="14" font-weight="700" fill="#4f46e5">public-apis-playground</text>
+  <rect x="802" y="73" width="58" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <text class="mono" x="831" y="85.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-09</text>
+  <text class="sans" x="472" y="108" font-size="11.5" fill="#475569">API 试炼场 · 把 public-apis 的 1826 个公开 API 变成</text>
+  <text class="sans" x="472" y="124" font-size="11.5" fill="#475569">能直接点出结果的调试试台（数据源自 public-apis/publi…</text>
+  <rect x="472" y="134" width="56" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <circle cx="482" cy="143" r="3.8" fill="#e34c26"/>
+  <text class="sans" x="490" y="146.5" font-size="10.5" font-weight="600" fill="#1e293b">HTML</text>
+  <text class="mono" x="546" y="146.5" font-size="11" fill="#64748b">★ 0</text>
+  <text class="mono" x="596" y="146.5" font-size="11" fill="#64748b">⑂ 0</text>
+  <rect x="22" y="176" width="418" height="98" rx="12" fill="#f7f9fd" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="23" y="189" width="3.5" height="72" rx="1.75" fill="#f1e05a"/>
+  <path d="M38 192 H42 L43.5 193.5 H49 V200 H38 Z" fill="none" stroke="#f1e05a" stroke-width="1.35" stroke-linejoin="round"/>
+  <text class="sans" x="55" y="200" font-size="14" font-weight="700" fill="#4f46e5">DeepSeek-Harness-Core</text>
+  <rect x="368" y="187" width="58" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <text class="mono" x="397" y="199.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-08</text>
+  <text class="sans" x="38" y="222" font-size="11.5" fill="#475569">DeepSeek Harness Core（DHC）· AI 人格核心进化插件</text>
+  <rect x="38" y="248" width="98" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <circle cx="48" cy="257" r="3.8" fill="#f1e05a"/>
+  <text class="sans" x="56" y="260.5" font-size="10.5" font-weight="600" fill="#1e293b">JavaScript</text>
+  <text class="mono" x="154" y="260.5" font-size="11" fill="#64748b">★ 0</text>
+  <text class="mono" x="204" y="260.5" font-size="11" fill="#64748b">⑂ 0</text>
+  <rect x="456" y="176" width="418" height="98" rx="12" fill="#f7f9fd" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="457" y="189" width="3.5" height="72" rx="1.75" fill="#f1e05a"/>
+  <path d="M472 192 H476 L477.5 193.5 H483 V200 H472 Z" fill="none" stroke="#f1e05a" stroke-width="1.35" stroke-linejoin="round"/>
+  <text class="sans" x="489" y="200" font-size="14" font-weight="700" fill="#4f46e5">TripAgent</text>
+  <rect x="802" y="187" width="58" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <text class="mono" x="831" y="199.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-05</text>
+  <text class="sans" x="472" y="222" font-size="11.5" fill="#475569">This is city travel trace plan.</text>
+  <rect x="472" y="248" width="98" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <circle cx="482" cy="257" r="3.8" fill="#f1e05a"/>
+  <text class="sans" x="490" y="260.5" font-size="10.5" font-weight="600" fill="#1e293b">JavaScript</text>
+  <text class="mono" x="588" y="260.5" font-size="11" fill="#64748b">★ 0</text>
+  <text class="mono" x="638" y="260.5" font-size="11" fill="#64748b">⑂ 0</text>
 </svg>

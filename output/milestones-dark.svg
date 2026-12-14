@@ -1,9 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="896" height="134" viewBox="0 0 896 134" role="img" aria-label="Milestones">
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="142" viewBox="0 0 896 142" role="img" aria-label="Milestones">
   <defs>
+    <clipPath id="cardClip"><rect x="0.75" y="0.75" width="894.5" height="140.5" rx="14"/></clipPath>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0d1117"/>
       <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
+    <radialGradient id="topGlow" cx="50%" cy="0%" r="75%">
+      <stop offset="0%" stop-color="#7c5cff" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#7c5cff"/>
       <stop offset="100%" stop-color="#38bdf8"/>
@@ -13,34 +18,42 @@
       .mono { font-family: 'JetBrains Mono','Cascadia Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
     </style>
   </defs>
-  <rect x="0.75" y="0.75" width="894.5" height="132.5" rx="14" fill="url(#bg)" stroke="#262d3d" stroke-width="1.2"/>
-  <rect x="22" y="17" width="4" height="15" rx="2" fill="url(#accent)"/>
-  <text class="sans" x="34" y="29" font-size="13.5" font-weight="700" fill="#f0f6fc">Milestones &amp; Journey</text>
-  <rect x="786" y="14" width="88" height="20" rx="10" fill="#161d2f" stroke="#2d364a" stroke-width="1"/>
-  <text class="mono" x="830" y="27.5" font-size="10" font-weight="600" fill="#a78bfa" text-anchor="middle">Since 2024</text>
-  <line x1="22" y1="43" x2="874" y2="43" stroke="#21262d" stroke-width="1"/>
-  <rect x="23" y="54" width="202" height="64" rx="10" fill="#151b26" stroke="#242c3d" stroke-width="1"/>
-  <circle cx="51" cy="86" r="16" fill="#7c5cff" fill-opacity="0.14"/>
-  <circle cx="51" cy="86" r="16" fill="none" stroke="#7c5cff" stroke-opacity="0.45" stroke-width="1.2"/>
-  <path d="M51 79 L53 84 L58 86 L53 88 L51 93 L49 88 L44 86 L49 84 Z" fill="#7c5cff"/>
-  <text class="sans" x="77" y="83" font-size="17" font-weight="700" fill="#e6edf3">2年+</text>
-  <text class="sans" x="77" y="101" font-size="11" fill="#7d8590">GitHub 年龄 · 950 天</text>
-  <rect x="239" y="54" width="202" height="64" rx="10" fill="#151b26" stroke="#242c3d" stroke-width="1"/>
-  <circle cx="267" cy="86" r="16" fill="#38bdf8" fill-opacity="0.14"/>
-  <circle cx="267" cy="86" r="16" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
-  <path d="M264 81 L259 86 L264 91 M270 81 L275 86 L270 91" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text class="sans" x="293" y="83" font-size="17" font-weight="700" fill="#e6edf3">6 个</text>
-  <text class="sans" x="293" y="101" font-size="11" fill="#7d8590">原创仓库 · 持续构建</text>
-  <rect x="455" y="54" width="202" height="64" rx="10" fill="#151b26" stroke="#242c3d" stroke-width="1"/>
-  <circle cx="483" cy="86" r="16" fill="#34d399" fill-opacity="0.14"/>
-  <circle cx="483" cy="86" r="16" fill="none" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2"/>
-  <path d="M483 80 L490 84 L483 88 L476 84 Z M476 88.5 L483 92.5 L490 88.5" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text class="sans" x="509" y="83" font-size="17" font-weight="700" fill="#e6edf3">9 种</text>
-  <text class="sans" x="509" y="101" font-size="11" fill="#7d8590">活跃语言 · 全栈实践</text>
-  <rect x="671" y="54" width="202" height="64" rx="10" fill="#151b26" stroke="#242c3d" stroke-width="1"/>
-  <circle cx="699" cy="86" r="16" fill="#fbbf24" fill-opacity="0.14"/>
-  <circle cx="699" cy="86" r="16" fill="none" stroke="#fbbf24" stroke-opacity="0.45" stroke-width="1.2"/>
-  <path d="M695 92 V80 H704 L702 84 L704 88 H695" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <text class="sans" x="725" y="83" font-size="17" font-weight="700" fill="#e6edf3">2024</text>
-  <text class="sans" x="725" y="101" font-size="11" fill="#7d8590">入坑年份 · 旅程起点</text>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="896" height="142" fill="url(#bg)"/>
+    <rect x="0" y="0" width="896" height="130" fill="url(#topGlow)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="894.5" height="140.5" rx="14" fill="none" stroke="#262d3d" stroke-width="1.2"/>
+  <rect x="22" y="18" width="4" height="15" rx="2" fill="url(#accent)"/>
+  <text class="sans" x="34" y="30" font-size="13.5" font-weight="700" fill="#f0f6fc">Milestones &amp; Journey</text>
+  <rect x="786" y="15" width="88" height="20" rx="10" fill="#161d2f" stroke="#2d364a" stroke-width="1"/>
+  <text class="mono" x="830" y="28.5" font-size="10" font-weight="600" fill="#a78bfa" text-anchor="middle">Since 2024</text>
+  <line x1="22" y1="45" x2="874" y2="45" stroke="#21262d" stroke-width="1"/>
+  <rect x="23" y="57" width="202" height="68" rx="12" fill="#141b27" stroke="#252f42" stroke-width="1"/>
+  <rect x="37" y="58" width="32" height="2.5" rx="1.25" fill="#7c5cff" fill-opacity="0.85"/>
+  <circle cx="53" cy="91" r="17" fill="#7c5cff" fill-opacity="0.14"/>
+  <circle cx="53" cy="91" r="17" fill="none" stroke="#7c5cff" stroke-opacity="0.48" stroke-width="1.2"/>
+  <path d="M53 84 L55 89 L60 91 L55 93 L53 98 L51 93 L46 91 L51 89 Z" fill="#7c5cff"/>
+  <text class="sans" x="79" y="88" font-size="17.5" font-weight="700" fill="#e6edf3">2年+</text>
+  <text class="sans" x="79" y="107" font-size="11" fill="#7d8590">GitHub 年龄 · 950 天</text>
+  <rect x="239" y="57" width="202" height="68" rx="12" fill="#141b27" stroke="#252f42" stroke-width="1"/>
+  <rect x="253" y="58" width="32" height="2.5" rx="1.25" fill="#38bdf8" fill-opacity="0.85"/>
+  <circle cx="269" cy="91" r="17" fill="#38bdf8" fill-opacity="0.14"/>
+  <circle cx="269" cy="91" r="17" fill="none" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.2"/>
+  <path d="M266 86 L261 91 L266 96 M272 86 L277 91 L272 96" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sans" x="295" y="88" font-size="17.5" font-weight="700" fill="#e6edf3">6 个</text>
+  <text class="sans" x="295" y="107" font-size="11" fill="#7d8590">原创仓库 · 持续构建</text>
+  <rect x="455" y="57" width="202" height="68" rx="12" fill="#141b27" stroke="#252f42" stroke-width="1"/>
+  <rect x="469" y="58" width="32" height="2.5" rx="1.25" fill="#34d399" fill-opacity="0.85"/>
+  <circle cx="485" cy="91" r="17" fill="#34d399" fill-opacity="0.14"/>
+  <circle cx="485" cy="91" r="17" fill="none" stroke="#34d399" stroke-opacity="0.48" stroke-width="1.2"/>
+  <path d="M485 85 L492 89 L485 93 L478 89 Z M478 93.5 L485 97.5 L492 93.5" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sans" x="511" y="88" font-size="17.5" font-weight="700" fill="#e6edf3">8 种</text>
+  <text class="sans" x="511" y="107" font-size="11" fill="#7d8590">活跃语言 · 全栈实践</text>
+  <rect x="671" y="57" width="202" height="68" rx="12" fill="#141b27" stroke="#252f42" stroke-width="1"/>
+  <rect x="685" y="58" width="32" height="2.5" rx="1.25" fill="#fbbf24" fill-opacity="0.85"/>
+  <circle cx="701" cy="91" r="17" fill="#fbbf24" fill-opacity="0.14"/>
+  <circle cx="701" cy="91" r="17" fill="none" stroke="#fbbf24" stroke-opacity="0.48" stroke-width="1.2"/>
+  <path d="M697 97 V85 H706 L704 89 L706 93 H697" fill="none" stroke="#fbbf24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="sans" x="727" y="88" font-size="17.5" font-weight="700" fill="#e6edf3">2024</text>
+  <text class="sans" x="727" y="107" font-size="11" fill="#7d8590">入坑年份 · 旅程起点</text>
 </svg>

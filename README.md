@@ -1,42 +1,53 @@
 <div align="center">
 
-<!-- Hero Banner (Dark & Light Adaptive) -->
+<!-- Cinematic Animated Hero Banner (Dark & Light Adaptive) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/assets/banner-dark.svg?v=3" />
-  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/assets/banner-light.svg?v=3" />
-  <img alt="RandomGlow — AI Full-Stack Developer" src="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/assets/banner-dark.svg?v=3" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
+  <img alt="RandomGlow — AI Full-Stack Developer" src="./assets/banner-dark.svg" width="100%" />
 </picture>
 
 <br/>
 
-<!-- Quick Action Bar -->
-<a href="https://randomglow.top"><img src="https://img.shields.io/badge/Website-randomglow.top-7C5CFF?style=flat-square&logo=googlechrome&logoColor=white" alt="Website" /></a>
-<a href="https://apis.randomglow.top"><img src="https://img.shields.io/badge/Live-API%20%E8%AF%95%E7%82%BC%E5%9C%BA-0EA5E9?style=flat-square&logo=fastapi&logoColor=white" alt="API Playground" /></a>
-<a href="https://offerlab-5gxedo8kf0y.qoder.zone"><img src="https://img.shields.io/badge/Demo-OfferLab-6366F1?style=flat-square&logo=vercel&logoColor=white" alt="OfferLab Demo" /></a>
-<a href="https://github.com/RandomGlow?tab=followers"><img src="https://img.shields.io/github/followers/RandomGlow?style=flat-square&logo=github&logoColor=white&label=Followers&color=1E293B" alt="Followers" /></a>
+<!-- Quick Action & Live Demo Bar -->
+<a href="https://randomglow.top"><img src="https://img.shields.io/badge/Website-randomglow.top-7C5CFF?style=flat-square&labelColor=131826&logo=googlechrome&logoColor=white" alt="Website" /></a>
+<a href="https://apis.randomglow.top"><img src="https://img.shields.io/badge/Live-API%20%E8%AF%95%E7%82%BC%E5%9C%BA-0EA5E9?style=flat-square&labelColor=131826&logo=fastapi&logoColor=38BDF8" alt="API Playground" /></a>
+<a href="https://offerlab-5gxedo8kf0y.qoder.zone"><img src="https://img.shields.io/badge/Demo-OfferLab-6366F1?style=flat-square&labelColor=131826&logo=vercel&logoColor=white" alt="OfferLab Demo" /></a>
+<a href="https://github.com/RandomGlow?tab=followers"><img src="https://img.shields.io/github/followers/RandomGlow?style=flat-square&label=Followers&labelColor=131826&color=1E293B&logo=github&logoColor=white" alt="Followers" /></a>
 <a href="https://github.com/RandomGlow"><img src="https://komarev.com/ghpvc/?username=RandomGlow&label=Views&color=7C5CFF&style=flat-square" alt="Profile Views" /></a>
 
 <br/><br/>
 
-> **AI 应用开发 · 全栈工程实践** — 专注于把大模型、RAG 与工程架构结合，做出稳定、可落地的实用软件。
+<!-- 3-Column AI Engineering Pillars -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/focus-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/focus-light.svg" />
+  <img alt="Focus & Engineering Pillars" src="./assets/focus-dark.svg" width="100%" />
+</picture>
+
+<br/><br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+</picture>
 
 </div>
 
----
-
-### ✨ 精选项目
+### ✨ 精选项目 · Featured Work
 
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
-      <h4>🎯 <a href="https://github.com/RandomGlow/offerlab">OfferLab · AI 求职兵工厂</a></h4>
-      <p>AI 面试官逐条拷打简历 → 精准定位薄弱考点 → 补课回写并复测的完整闭环，天池大赛原创作品。&nbsp;<a href="https://offerlab-5gxedo8kf0y.qoder.zone">在线演示 ↗</a></p>
-      <sub><code>TypeScript</code> <code>React 18</code> <code>FastAPI</code> <code>Python</code> <code>LLM</code></sub>
+      <h4>🎯 <a href="https://github.com/RandomGlow/offerlab">OfferLab · AI 求职兵工厂</a>&nbsp;&nbsp;<a href="https://offerlab-5gxedo8kf0y.qoder.zone"><img src="https://img.shields.io/badge/LIVE_DEMO-7C5CFF?style=flat-square" align="absmiddle" alt="Live Demo" /></a></h4>
+      <p>先由 AI 面试官逐条拷打简历，精准定位薄弱考点，再从精选库补课、回写并复测的完整闭环；天池大赛原创参赛作品。</p>
+      <sub><code>TypeScript</code> <code>React 18</code> <code>Vite 6</code> <code>FastAPI</code> <code>Python</code> <code>LLM</code></sub>
     </td>
     <td width="50%" valign="top">
-      <h4>🧪 <a href="https://github.com/RandomGlow/public-apis-playground">API 试炼场 · public-apis-playground</a></h4>
-      <p>将 1,826 个开源公共 API 转化为可直接点选发请求的在线交互式调试工作台。&nbsp;<a href="https://apis.randomglow.top">在线体验 ↗</a></p>
-      <sub><code>HTML</code> <code>JavaScript</code> <code>Python</code> <code>DevTools</code></sub>
+      <h4>🧪 <a href="https://github.com/RandomGlow/public-apis-playground">API 试炼场 · public-apis-playground</a>&nbsp;&nbsp;<a href="https://apis.randomglow.top"><img src="https://img.shields.io/badge/ONLINE-0EA5E9?style=flat-square" align="absmiddle" alt="Online" /></a></h4>
+      <p>将 1,826 个开源公共 API 转化为可直接点选发请求的在线交互式调试工作台，开箱即测。</p>
+      <sub><code>HTML</code> <code>JavaScript</code> <code>Python</code> <code>API DevTools</code></sub>
     </td>
   </tr>
   <tr>
@@ -71,120 +82,135 @@
     </td>
     <td width="50%" valign="top">
       <h4>🤖 <a href="https://github.com/RandomGlow/Lambdabot">Lambdabot</a></h4>
-      <p>Python + Vue 打造的日常自动化与效率机器人工具集。</p>
+      <p>Python + Vue 打造的日常效率与自动化机器人工具集。</p>
       <sub><code>Python</code> <code>Vue</code> <code>Automation</code></sub>
     </td>
   </tr>
 </table>
 
----
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-dark.svg" width="100%" />
+</picture>
+</div>
 
-### 🛠 技术栈与能力矩阵
+### 🛠 技术栈与能力矩阵 · Tech Stack
 
 <div align="center">
 
-<!-- Core Languages -->
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111827" alt="JavaScript" />
-<img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go" />
-<img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
-
-<!-- AI & LLM -->
-<img src="https://img.shields.io/badge/LLM%20Engineering-7C5CFF?style=flat-square&logo=openai&logoColor=white" alt="LLM Engineering" />
+<!-- Harmonized Obsidian-Slate Badges with Vivid Brand Icons -->
+<img src="https://img.shields.io/badge/Python-131826?style=flat-square&logo=python&logoColor=3776AB" alt="Python" />
+<img src="https://img.shields.io/badge/TypeScript-131826?style=flat-square&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+<img src="https://img.shields.io/badge/JavaScript-131826?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+<img src="https://img.shields.io/badge/Go-131826?style=flat-square&logo=go&logoColor=00ADD8" alt="Go" />
+<img src="https://img.shields.io/badge/Java-131826?style=flat-square&logo=openjdk&logoColor=ED8B00" alt="Java" />
+<img src="https://img.shields.io/badge/React-131826?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+<img src="https://img.shields.io/badge/Vue.js-131826?style=flat-square&logo=vuedotjs&logoColor=4FC08D" alt="Vue" />
+<img src="https://img.shields.io/badge/FastAPI-131826?style=flat-square&logo=fastapi&logoColor=009688" alt="FastAPI" />
+<br/>
+<img src="https://img.shields.io/badge/LLM_Engineering-7C5CFF?style=flat-square&logo=openai&logoColor=white" alt="LLM Engineering" />
 <img src="https://img.shields.io/badge/DeepSeek-4D6BFE?style=flat-square&logoColor=white" alt="DeepSeek" />
-<img src="https://img.shields.io/badge/RAG-10A37F?style=flat-square&logoColor=white" alt="RAG" />
-<img src="https://img.shields.io/badge/Prompt%20Engineering-6366F1?style=flat-square&logoColor=white" alt="Prompt Engineering" />
-
-<!-- Frameworks & Infra -->
-<img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-<img src="https://img.shields.io/badge/Vue.js-35495E?style=flat-square&logo=vuedotjs&logoColor=4FC08D" alt="Vue" />
-<img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-<img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
-<img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis" />
-<img src="https://img.shields.io/badge/Linux-1E293B?style=flat-square&logo=linux&logoColor=FCC624" alt="Linux" />
+<img src="https://img.shields.io/badge/RAG-0EA5E9?style=flat-square&logoColor=white" alt="RAG" />
+<img src="https://img.shields.io/badge/Prompt_Engineering-6366F1?style=flat-square&logoColor=white" alt="Prompt Engineering" />
+<img src="https://img.shields.io/badge/Docker-131826?style=flat-square&logo=docker&logoColor=2496ED" alt="Docker" />
+<img src="https://img.shields.io/badge/MySQL-131826?style=flat-square&logo=mysql&logoColor=4479A1" alt="MySQL" />
+<img src="https://img.shields.io/badge/Redis-131826?style=flat-square&logo=redis&logoColor=DC382D" alt="Redis" />
+<img src="https://img.shields.io/badge/Linux-131826?style=flat-square&logo=linux&logoColor=FCC624" alt="Linux" />
 
 <br/><br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/assets/skills-dark.svg?v=3" />
-  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/assets/skills-light.svg?v=3" />
-  <img alt="Core Capabilities & Stack" src="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/assets/skills-dark.svg?v=3" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/skills-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/skills-light.svg" />
+  <img alt="Core Capabilities & Stack" src="./assets/skills-dark.svg" width="100%" />
+</picture>
+
+<br/><br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-dark.svg" width="100%" />
 </picture>
 
 </div>
 
----
-
-### 📊 GitHub 数据面板
+### 📊 GitHub 数据面板 · Telemetry
 
 <div align="center">
 
 <!-- Matched Equal-Height Telemetry + Languages -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/stats-dark.svg?v=3" />
-  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/stats-light.svg?v=3" />
-  <img alt="RandomGlow Telemetry" src="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/stats-dark.svg?v=3" width="49%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./output/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./output/stats-light.svg" />
+  <img alt="RandomGlow Telemetry" src="./output/stats-dark.svg" width="49%" />
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/langs-dark.svg?v=3" />
-  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/langs-light.svg?v=3" />
-  <img alt="Top Languages" src="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/langs-dark.svg?v=3" width="49%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./output/langs-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./output/langs-light.svg" />
+  <img alt="Top Languages" src="./output/langs-dark.svg" width="49%" />
 </picture>
 
 <br/><br/>
 
 <!-- Auto-synced Recent Repositories -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/repos-dark.svg?v=3" />
-  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/repos-light.svg?v=3" />
-  <img alt="Recently Active Repositories" src="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/repos-dark.svg?v=3" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./output/repos-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./output/repos-light.svg" />
+  <img alt="Recently Active Repositories" src="./output/repos-dark.svg" width="100%" />
 </picture>
 
 <br/><br/>
 
 <!-- Milestones Ribbon -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/milestones-dark.svg?v=3" />
-  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/milestones-light.svg?v=3" />
-  <img alt="Milestones" src="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/milestones-dark.svg?v=3" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./output/milestones-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./output/milestones-light.svg" />
+  <img alt="Milestones" src="./output/milestones-dark.svg" width="100%" />
 </picture>
 
 <br/><br/>
 
-<!-- GitHub Streak -->
+<!-- GitHub Streak (Color-matched Dark & Light) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=RandomGlow&background=0D1117&border=262D3D&stroke=21262D&ring=7C5CFF&fire=38BDF8&currStreakNum=F0F6FC&sideNums=E6EDF3&currStreakLabel=A78BFA&sideLabels=9AA5B5&dates=7D8590&border_radius=12&date_format=M%20j%5B%2C%20Y%5D" />
-  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=RandomGlow&background=FFFFFF&border=D8DEE9&stroke=E5E7EB&ring=6D4AFF&fire=0EA5E9&currStreakNum=1F2328&sideNums=1E293B&currStreakLabel=5B21B6&sideLabels=475569&dates=64748B&border_radius=12&date_format=M%20j%5B%2C%20Y%5D" />
-  <img alt="GitHub Streak" src="https://streak-stats.demolab.com?user=RandomGlow&background=0D1117&border=262D3D&stroke=21262D&ring=7C5CFF&fire=38BDF8&currStreakNum=F0F6FC&sideNums=E6EDF3&currStreakLabel=A78BFA&sideLabels=9AA5B5&dates=7D8590&border_radius=12&date_format=M%20j%5B%2C%20Y%5D" width="56%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=RandomGlow&background=0D1117&border=262D3D&stroke=21262D&ring=7C5CFF&fire=38BDF8&currStreakNum=F0F6FC&sideNums=E6EDF3&currStreakLabel=A78BFA&sideLabels=9AA5B5&dates=7D8590&border_radius=14&date_format=M%20j%5B%2C%20Y%5D" />
+  <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=RandomGlow&background=FFFFFF&border=D8DEE9&stroke=E5E7EB&ring=6D4AFF&fire=0EA5E9&currStreakNum=1F2328&sideNums=1E293B&currStreakLabel=5B21B6&sideLabels=475569&dates=64748B&border_radius=14&date_format=M%20j%5B%2C%20Y%5D" />
+  <img alt="GitHub Streak" src="https://streak-stats.demolab.com?user=RandomGlow&background=0D1117&border=262D3D&stroke=21262D&ring=7C5CFF&fire=38BDF8&currStreakNum=F0F6FC&sideNums=E6EDF3&currStreakLabel=A78BFA&sideLabels=9AA5B5&dates=7D8590&border_radius=14&date_format=M%20j%5B%2C%20Y%5D" width="56%" />
+</picture>
+
+<br/><br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img alt="" src="./assets/divider-dark.svg" width="100%" />
 </picture>
 
 </div>
 
----
-
-### 🐍 贡献贪吃蛇
+### 🐍 贡献贪吃蛇 · Contribution Snake
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/github-snake-dark.svg?v=3" />
-  <source media="(prefers-color-scheme: light)" srcset="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/github-snake.svg?v=3" />
-  <img src="https://cdn.jsdelivr.net/gh/RandomGlow/RandomGlow@main/output/github-snake-dark.svg?v=3" alt="Contribution Snake" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./output/github-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./output/github-snake.svg" />
+  <img src="./output/github-snake-dark.svg" alt="Contribution Snake" width="100%" />
 </picture>
 </div>
 
----
+<br/>
 
 <details>
 <summary><b>🌱 正在深耕 &amp; 关注方向</b>（点击展开）</summary>
 
 <br/>
 
-- 🧠 **大模型应用工程** — 结构化输出、Prompt 编排、响应评测与低延迟交互体验
-- 🔍 **RAG 与知识检索** — 文档切分、混合检索与重排优化，提升问答准确度与可溯源性
-- ⚡ **AI 全栈产品落地** — `React + TypeScript + FastAPI + Go`，让想法更快变成可上线产品
-- 🛠 **开发者工具与后端实践** — API 调试台、自动化效率工具与高可用服务治理
+- 🧠 **大模型应用工程** — 结构化输出、Prompt 编排、响应评测与低延迟流式交互体验
+- 🔍 **RAG 与知识检索** — 文档切分、混合检索与重排优化，让问答结果准确且可溯源
+- ⚡ **AI 全栈产品落地** — `React + TypeScript + FastAPI + Go`，把想法高效打磨成可上线产品
+- 🛠 **开发者工具与后端治理** — 交互式 API 调试台、自动化效率脚本与微服务工程实践
 
 </details>
 
@@ -192,13 +218,18 @@
 
 <div align="center">
 
-<a href="https://randomglow.top"><img src="https://img.shields.io/badge/🌐%20个人主页-randomglow.top-7C5CFF?style=for-the-badge" alt="Homepage" /></a>
+<a href="https://randomglow.top"><img src="https://img.shields.io/badge/🌐%20个人主页-randomglow.top-7C5CFF?style=for-the-badge&labelColor=131826" alt="Homepage" /></a>
+<a href="https://apis.randomglow.top"><img src="https://img.shields.io/badge/🧪%20API%20试炼场-apis.randomglow.top-0EA5E9?style=for-the-badge&labelColor=131826" alt="API Playground" /></a>
 <a href="https://github.com/RandomGlow?tab=repositories"><img src="https://img.shields.io/badge/浏览全部仓库-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="Repositories" /></a>
-<a href="https://github.com/RandomGlow?tab=followers"><img src="https://img.shields.io/badge/关注%20RandomGlow-0EA5E9?style=for-the-badge&logo=github&logoColor=white" alt="Follow" /></a>
 <a href="https://github.com/RandomGlow/RandomGlow"><img src="https://img.shields.io/badge/Star%20这个主页-6D4AFF?style=for-the-badge&logo=github&logoColor=white" alt="Star Profile" /></a>
 
 <br/><br/>
 
-<sub>✦ 所有统计图表由 GitHub Actions 自动生成并适配暗 / 亮双主题 · 每 12 小时刷新一次</sub>
+<!-- Animated Aurora Wave Footer -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
+  <img alt="Keep Building, Keep Glowing" src="./assets/footer-dark.svg" width="100%" />
+</picture>
 
 </div>
