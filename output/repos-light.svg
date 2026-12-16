@@ -29,49 +29,50 @@
   <text class="mono" x="809" y="30.5" font-size="10" font-weight="600" fill="#5b21b6" text-anchor="middle">Auto-synced · Top 4</text>
   <line x1="22" y1="48" x2="874" y2="48" stroke="#e5e7eb" stroke-width="1"/>
   <rect x="22" y="62" width="418" height="98" rx="12" fill="#f7f9fd" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="23" y="75" width="3.5" height="72" rx="1.75" fill="#3178c6"/>
-  <path d="M38 78 H42 L43.5 79.5 H49 V86 H38 Z" fill="none" stroke="#3178c6" stroke-width="1.35" stroke-linejoin="round"/>
-  <text class="sans" x="55" y="86" font-size="14" font-weight="700" fill="#4f46e5">offerlab</text>
+  <rect x="23" y="75" width="3.5" height="72" rx="1.75" fill="#b07219"/>
+  <path d="M38 78 H42 L43.5 79.5 H49 V86 H38 Z" fill="none" stroke="#b07219" stroke-width="1.35" stroke-linejoin="round"/>
+  <text class="sans" x="55" y="86" font-size="14" font-weight="700" fill="#4f46e5">lumina-gallery</text>
   <rect x="368" y="73" width="58" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
   <text class="mono" x="397" y="85.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-12</text>
-  <text class="sans" x="38" y="108" font-size="11.5" fill="#475569">AI 求职兵工厂 · 简历拷打、考点补课与复测闭环</text>
-  <rect x="38" y="134" width="98" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
-  <circle cx="48" cy="143" r="3.8" fill="#3178c6"/>
-  <text class="sans" x="56" y="146.5" font-size="10.5" font-weight="600" fill="#1e293b">TypeScript</text>
-  <text class="mono" x="154" y="146.5" font-size="11" fill="#64748b">★ 0</text>
-  <text class="mono" x="204" y="146.5" font-size="11" fill="#64748b">⑂ 0</text>
+  <text class="sans" x="38" y="108" font-size="11.5" fill="#475569">Lumina Gallery - Vue 3 + Spring Boot 智能协同云图库</text>
+  <text class="sans" x="38" y="124" font-size="11.5" fill="#475569">全栈平台（本地/COS双引擎、个人中心、团队实时协同编辑…</text>
+  <rect x="38" y="134" width="56" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <circle cx="48" cy="143" r="3.8" fill="#b07219"/>
+  <text class="sans" x="56" y="146.5" font-size="10.5" font-weight="600" fill="#1e293b">Java</text>
+  <text class="mono" x="112" y="146.5" font-size="11" fill="#64748b">★ 0</text>
+  <text class="mono" x="162" y="146.5" font-size="11" fill="#64748b">⑂ 0</text>
   <rect x="456" y="62" width="418" height="98" rx="12" fill="#f7f9fd" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="457" y="75" width="3.5" height="72" rx="1.75" fill="#e34c26"/>
-  <path d="M472 78 H476 L477.5 79.5 H483 V86 H472 Z" fill="none" stroke="#e34c26" stroke-width="1.35" stroke-linejoin="round"/>
-  <text class="sans" x="489" y="86" font-size="14" font-weight="700" fill="#4f46e5">public-apis-playground</text>
+  <rect x="457" y="75" width="3.5" height="72" rx="1.75" fill="#3178c6"/>
+  <path d="M472 78 H476 L477.5 79.5 H483 V86 H472 Z" fill="none" stroke="#3178c6" stroke-width="1.35" stroke-linejoin="round"/>
+  <text class="sans" x="489" y="86" font-size="14" font-weight="700" fill="#4f46e5">offerlab</text>
   <rect x="802" y="73" width="58" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
-  <text class="mono" x="831" y="85.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-09</text>
-  <text class="sans" x="472" y="108" font-size="11.5" fill="#475569">API 试炼场 · 把 public-apis 的 1826 个公开 API 变成</text>
-  <text class="sans" x="472" y="124" font-size="11.5" fill="#475569">能直接点出结果的调试试台（数据源自 public-apis/publi…</text>
-  <rect x="472" y="134" width="56" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
-  <circle cx="482" cy="143" r="3.8" fill="#e34c26"/>
-  <text class="sans" x="490" y="146.5" font-size="10.5" font-weight="600" fill="#1e293b">HTML</text>
-  <text class="mono" x="546" y="146.5" font-size="11" fill="#64748b">★ 0</text>
-  <text class="mono" x="596" y="146.5" font-size="11" fill="#64748b">⑂ 0</text>
+  <text class="mono" x="831" y="85.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-12</text>
+  <text class="sans" x="472" y="108" font-size="11.5" fill="#475569">AI 求职兵工厂 · 简历拷打、考点补课与复测闭环</text>
+  <rect x="472" y="134" width="98" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <circle cx="482" cy="143" r="3.8" fill="#3178c6"/>
+  <text class="sans" x="490" y="146.5" font-size="10.5" font-weight="600" fill="#1e293b">TypeScript</text>
+  <text class="mono" x="588" y="146.5" font-size="11" fill="#64748b">★ 0</text>
+  <text class="mono" x="638" y="146.5" font-size="11" fill="#64748b">⑂ 0</text>
   <rect x="22" y="176" width="418" height="98" rx="12" fill="#f7f9fd" stroke="#e2e8f0" stroke-width="1"/>
-  <rect x="23" y="189" width="3.5" height="72" rx="1.75" fill="#f1e05a"/>
-  <path d="M38 192 H42 L43.5 193.5 H49 V200 H38 Z" fill="none" stroke="#f1e05a" stroke-width="1.35" stroke-linejoin="round"/>
-  <text class="sans" x="55" y="200" font-size="14" font-weight="700" fill="#4f46e5">DeepSeek-Harness-Core</text>
+  <rect x="23" y="189" width="3.5" height="72" rx="1.75" fill="#e34c26"/>
+  <path d="M38 192 H42 L43.5 193.5 H49 V200 H38 Z" fill="none" stroke="#e34c26" stroke-width="1.35" stroke-linejoin="round"/>
+  <text class="sans" x="55" y="200" font-size="14" font-weight="700" fill="#4f46e5">public-apis-playground</text>
   <rect x="368" y="187" width="58" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
-  <text class="mono" x="397" y="199.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-08</text>
-  <text class="sans" x="38" y="222" font-size="11.5" fill="#475569">DeepSeek Harness Core（DHC）· AI 人格核心进化插件</text>
-  <rect x="38" y="248" width="98" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
-  <circle cx="48" cy="257" r="3.8" fill="#f1e05a"/>
-  <text class="sans" x="56" y="260.5" font-size="10.5" font-weight="600" fill="#1e293b">JavaScript</text>
-  <text class="mono" x="154" y="260.5" font-size="11" fill="#64748b">★ 0</text>
-  <text class="mono" x="204" y="260.5" font-size="11" fill="#64748b">⑂ 0</text>
+  <text class="mono" x="397" y="199.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-09</text>
+  <text class="sans" x="38" y="222" font-size="11.5" fill="#475569">API 试炼场 · 把 public-apis 的 1826 个公开 API 变成</text>
+  <text class="sans" x="38" y="238" font-size="11.5" fill="#475569">能直接点出结果的调试试台（数据源自 public-apis/publi…</text>
+  <rect x="38" y="248" width="56" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
+  <circle cx="48" cy="257" r="3.8" fill="#e34c26"/>
+  <text class="sans" x="56" y="260.5" font-size="10.5" font-weight="600" fill="#1e293b">HTML</text>
+  <text class="mono" x="112" y="260.5" font-size="11" fill="#64748b">★ 0</text>
+  <text class="mono" x="162" y="260.5" font-size="11" fill="#64748b">⑂ 0</text>
   <rect x="456" y="176" width="418" height="98" rx="12" fill="#f7f9fd" stroke="#e2e8f0" stroke-width="1"/>
   <rect x="457" y="189" width="3.5" height="72" rx="1.75" fill="#f1e05a"/>
   <path d="M472 192 H476 L477.5 193.5 H483 V200 H472 Z" fill="none" stroke="#f1e05a" stroke-width="1.35" stroke-linejoin="round"/>
-  <text class="sans" x="489" y="200" font-size="14" font-weight="700" fill="#4f46e5">TripAgent</text>
+  <text class="sans" x="489" y="200" font-size="14" font-weight="700" fill="#4f46e5">DeepSeek-Harness-Core</text>
   <rect x="802" y="187" width="58" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
-  <text class="mono" x="831" y="199.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-05</text>
-  <text class="sans" x="472" y="222" font-size="11.5" fill="#475569">This is city travel trace plan.</text>
+  <text class="mono" x="831" y="199.5" font-size="9.8" fill="#64748b" text-anchor="middle">2026-08</text>
+  <text class="sans" x="472" y="222" font-size="11.5" fill="#475569">DeepSeek Harness Core（DHC）· AI 人格核心进化插件</text>
   <rect x="472" y="248" width="98" height="18" rx="9" fill="#ffffff" stroke="#dbe2ee" stroke-width="1"/>
   <circle cx="482" cy="257" r="3.8" fill="#f1e05a"/>
   <text class="sans" x="490" y="260.5" font-size="10.5" font-weight="600" fill="#1e293b">JavaScript</text>
